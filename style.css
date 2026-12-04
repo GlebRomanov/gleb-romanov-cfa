@@ -47,6 +47,7 @@ p  { margin: 0; }
 strong { font-weight: 600; }
 
 .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.nowrap { white-space: nowrap; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -157,34 +158,50 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
 .request__do-label { font-weight: 600; color: var(--text); }
 
 /* ───────── Блок 4. Історії ───────── */
-.story { border-top: 1px solid #D8CFBF; padding: 40px 0; }
-.story:last-child { padding-bottom: 0; }
-.story__head { margin-bottom: 24px; }
-.story__count {
+.case__tag {
   font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--accent-text); margin-bottom: 8px; font-variant-numeric: tabular-nums;
+  color: var(--accent-text); margin-bottom: 10px;
 }
-.story__head h3 { font-size: clamp(22px, 2.4vw, 28px); }
-.story__flow { display: grid; gap: 28px; margin-bottom: 28px; }
-.story__step { position: relative; font-size: 16px; color: var(--text); }
-.story__label {
+.case h3 { font-size: clamp(22px, 2vw, 24px); line-height: 1.25; margin-bottom: 20px; }
+.case__part { font-size: 16px; color: var(--text); margin-bottom: 18px; }
+.case__label {
   font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 6px;
+  color: var(--muted); margin-bottom: 4px;
 }
-.story__step + .story__step::before {
-  content: "↓"; position: absolute; left: 0; top: -26px;
-  color: var(--accent); font-size: 16px; line-height: 1;
+.case__result {
+  font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.45; color: var(--ink);
+  border-top: 1px solid var(--accent); padding-top: 16px; margin-top: auto;
 }
-.story__principle {
-  font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 19px; color: var(--ink);
-  border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; max-width: var(--measure);
+
+/* Історія 1 — головна, темна */
+.case--lead { background: var(--ink); color: var(--on-ink); padding: 32px 24px; margin-bottom: 24px; }
+.case--lead .case__tag { color: var(--accent); }
+.case--lead h3 { color: #fff; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+.case--lead .case__part { color: var(--on-ink); }
+.case--lead .case__label { color: var(--on-ink-muted); }
+.case--lead .case__result { color: #fff; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.4; padding-top: 22px; margin-top: 8px; }
+
+/* Історії 2–5 */
+.cases { display: grid; gap: 20px; }
+.cases .case {
+  background: #fff; border: 1px solid var(--line); padding: 28px 24px;
+  display: flex; flex-direction: column;
 }
+.cases .case .case__result { margin-top: auto; }
+.cases .case .case__part:last-of-type { margin-bottom: 24px; }
+
+/* Історія 6 — зараз у роботі */
+.case--now { background: var(--tint); border: 1px solid #E3D5BC; padding: 28px 24px; margin-top: 24px; display: grid; gap: 16px; }
+.case--now h3 { margin-bottom: 16px; }
+.case--now .case__part { margin-bottom: 0; }
+.case__now-parts { display: grid; gap: 16px; }
 .badge {
   display: inline-block; vertical-align: middle; margin-left: 10px;
   font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
   color: var(--accent-text); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px;
   white-space: nowrap;
 }
+.case__now .badge { margin-left: 0; }
 
 /* ───────── Блок 5. Формати ───────── */
 .formats { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
@@ -272,11 +289,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
   .request:first-child { border-left: 0; padding-left: 0; }
   .request:last-child { padding-right: 0; }
 
-  .story { padding: 48px 0; }
-  .story__flow { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; }
-  .story__step + .story__step::before { content: "→"; left: -44px; top: 22px; font-size: 20px; }
-  .story__step--wide { grid-column: span 2; }
 
+  .case--lead {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
+    padding: 56px 56px 48px;
+  }
+  .case--lead .case__head { grid-column: 1 / span 5; padding-right: 16px; }
+  .case--lead .case__body { grid-column: 6 / span 7; }
+  .case--lead .case__result { grid-column: 1 / -1; margin-top: 16px; }
+  .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .cases .case { padding: 36px 32px; }
+  .case--now { grid-template-columns: 200px 1fr; gap: 32px; padding: 32px 40px; align-items: start; }
+  .case__now-parts { grid-template-columns: 1fr 1fr; gap: 32px; }
   .formats { grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
   .start__steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
   .start__steps li { grid-template-columns: 1fr; gap: 10px; align-content: start; }
