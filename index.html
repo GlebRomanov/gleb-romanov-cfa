@@ -21,50 +21,65 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-reveal');
+  </script>
 </head>
 <body>
 
 <!-- Блок 1. Перший екран -->
 <header class="hero">
-  <div class="wrap hero__grid">
-    <img class="hero__photo" src="photo.jpg" width="640" height="800" alt="Гліб Романов, CFA">
+  <div class="container hero__grid">
     <div class="hero__text">
       <p class="hero__meta">Гліб Романов, CFA · 20+ років у фінансах і управлінні · Україна, віддалено</p>
       <!-- HEADLINE -->
       <h1>Власник і менеджмент мають бачити бізнес однаково&nbsp;— і ухвалювати рішення на цифрах</h1>
       <p class="hero__lead">Я будую фінансове управління, звітність і контроль так, щоб вони працювали на рішення — для власника, для CEO і для команди. І щоб трималися без мене.</p>
-      <a class="hero__next" href="#principles">Як я працюю ↓</a>
+      <a class="hero__next link" href="#principles">Як я працюю <span class="arrow" aria-hidden="true">↓</span></a>
     </div>
+    <figure class="hero__photo">
+      <img src="photo.jpg" width="640" height="800" alt="Гліб Романов, CFA">
+    </figure>
   </div>
 </header>
 
 <main>
 
   <!-- Блок 2. Як я працюю -->
-  <section class="section" id="principles">
-    <div class="wrap">
-      <h2>Як я працюю</h2>
-      <p class="intro">За 20 років у фінансах і управлінні в мене склалися кілька правил. Вони визначають, що і як я роблю.</p>
+  <section class="section section--light reveal" id="principles">
+    <div class="container">
+      <p class="label"><span class="label__num">01</span> — Принципи</p>
+      <div class="section__head">
+        <h2>Як я працюю</h2>
+        <p class="intro">За 20 років у фінансах і управлінні в мене склалися кілька правил. Вони визначають, що і як я роблю.</p>
+      </div>
       <ol class="principles">
-        <li class="principles__main">
-          <h3>Виграють обидві сторони.</h3>
-          <p>Власник має бачити реальний стан бізнесу, а менеджмент — не робити ту саму роботу двічі. Якщо звіт для власника — це окрема робота команди, система побудована неправильно.</p>
+        <li class="principle principle--main">
+          <span class="principle__num">01</span>
+          <div>
+            <h3>Виграють обидві сторони.</h3>
+            <p>Власник має бачити реальний стан бізнесу, а менеджмент — не робити ту саму роботу двічі. Якщо звіт для власника — це окрема робота команди, система побудована неправильно.</p>
+          </div>
         </li>
-        <li>
+        <li class="principle">
+          <span class="principle__num">02</span>
           <h3>Цифри потрібні для рішення, а не для звіту.</h3>
           <p>Даних зазвичай достатньо. Бракує зв'язку між цифрами і рішеннями: аналіз → рішення → виконання → контроль → корекція. Я починаю з того, які рішення має ухвалювати власник і керівник.</p>
         </li>
-        <li>
+        <li class="principle">
+          <span class="principle__num">03</span>
           <h3>Найкращий досяжний результат, а не чужа best practice.</h3>
           <p>Компанія — не чистий аркуш. Рішення має враховувати її людей, дані, бюджет і зрілість. Краще те, що спрацює тут, ніж ідеальне на папері.</p>
         </li>
-        <li>
+        <li class="principle">
+          <span class="principle__num">04</span>
           <h3>Контроль вбудований у роботу, а не в регламенти.</h3>
           <p>Повноваження, рішення і їх виконання мають бути видні в інструментах, якими команда користується щодня, а не лише в документах у шафі.</p>
         </li>
-        <li>
+        <li class="principle">
+          <span class="principle__num">05</span>
           <h3>Результат працює без мене.</h3>
           <p>Кожну річ я роблю так, щоб її можна було передати команді: дані, алгоритм, інструкція. Моя мета — змінена спроможність компанії, а не презентація.</p>
         </li>
@@ -73,137 +88,148 @@
   </section>
 
   <!-- Блок 3. З чим приходять -->
-  <section class="section section--alt" id="requests">
-    <div class="wrap">
-      <h2>З чим до мене приходять власники і керівники</h2>
-      <div class="cards">
-        <article class="card">
+  <section class="section section--paper reveal" id="requests">
+    <div class="container">
+      <p class="label"><span class="label__num">02</span> — Запити</p>
+      <h2 class="section__title">З чим до мене приходять власники і керівники</h2>
+      <div class="requests">
+        <article class="request">
           <h3>Прозорість між власником і менеджментом</h3>
-          <p class="voice"><span>Власник:</span> «Я отримую звіти, але не розумію, що відбувається в бізнесі».</p>
-          <p class="voice"><span>CEO:</span> «Ми тижнями готуємо звіти для власника, а питань не меншає».</p>
-          <p class="do"><span>Що роблю:</span> звітність і дашборди в двох шарах — для власника і для команди — з автоматичним оновленням.</p>
+          <div class="request__voices">
+            <p class="voice"><span class="voice__who">Власник:</span> «Я отримую звіти, але не розумію, що відбувається в бізнесі».</p>
+            <p class="voice"><span class="voice__who">CEO:</span> «Ми тижнями готуємо звіти для власника, а питань не меншає».</p>
+          </div>
+          <p class="request__do"><span class="request__do-label">Що роблю:</span> звітність і дашборди в двох шарах — для власника і для команди — з автоматичним оновленням.</p>
         </article>
-        <article class="card">
+        <article class="request">
           <h3>Фінансове управління</h3>
-          <p class="voice"><span>Запит:</span> «Бюджет є, але ним не керують», «гроші закінчуються несподівано».</p>
-          <p class="do"><span>Що роблю:</span> бюджет і планування, грошовий потік і платіжний календар, казначейство, план-факт і робота з відхиленнями.</p>
+          <div class="request__voices">
+            <p class="voice"><span class="voice__who">Запит:</span> «Бюджет є, але ним не керують», «гроші закінчуються несподівано».</p>
+          </div>
+          <p class="request__do"><span class="request__do-label">Що роблю:</span> бюджет і планування, грошовий потік і платіжний календар, казначейство, план-факт і робота з відхиленнями.</p>
         </article>
-        <article class="card">
+        <article class="request">
           <h3>Фінансові та інвестиційні рішення</h3>
-          <p class="voice"><span>Запит:</span> «Варто вкладати в проєкт?», «куди розмістити вільні кошти?», «як обґрунтувати рішення перед акціонерами?».</p>
-          <p class="do"><span>Що роблю:</span> фінансові моделі й сценарії, оцінка проєктів (IRR, NPV, DCF), інвестиційні меморандуми, розміщення капіталу під майбутні витрати.</p>
+          <div class="request__voices">
+            <p class="voice"><span class="voice__who">Запит:</span> «Варто вкладати в проєкт?», «куди розмістити вільні кошти?», «як обґрунтувати рішення перед акціонерами?».</p>
+          </div>
+          <p class="request__do"><span class="request__do-label">Що роблю:</span> фінансові моделі й сценарії, оцінка проєктів (IRR, NPV, DCF), інвестиційні меморандуми, розміщення капіталу під майбутні витрати.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- Блок 4. Історії -->
-  <section class="section" id="stories">
-    <div class="wrap">
-      <h2>Як це виглядає на практиці</h2>
-      <p class="intro">Кілька історій з моєї роботи. Назв компаній і цифр не називаю — конфіденційність клієнтів для мене принцип.</p>
-      <div class="stories">
-        <article class="story">
-          <h3>Власник не бачив картини</h3>
-          <dl>
-            <dt>Було</dt>
-            <dd>Власник виробничої компанії отримував Excel з непов'язаних таблиць і постійно просив уточнень. CEO і команда витрачали 3–4 дні на кожен звіт. Замовлення було «покращити звіт».</dd>
-            <dt>Що зробив</dt>
-            <dd>Перевів запит у задачу управлінської прозорості. Дворівневий дашборд: для власника — продажі, виручка, грошовий потік, дебіторка й кредиторка, бюджет, прогноз; для CEO і команди — деталізація. Команда веде 3–4 реєстри, дашборд збирається сам.</dd>
-            <dt>Стало</dt>
-            <dd>Щотижневе автоматичне оновлення замість днів ручної роботи. Питання власника до звітності зникли, команда більше не готує окремі файли. Власник попросив зробити те саме для інших своїх компаній.</dd>
-          </dl>
-          <p class="story__principle">Принцип: виграють обидві сторони.</p>
-        </article>
-
-        <article class="story">
-          <h3>Звітність, яка живе без автора</h3>
-          <dl>
-            <dt>Було</dt>
-            <dd>У компанії з управління нерухомістю власник чекав регулярної звітності, а в команди не було ні методики, ні ресурсу.</dd>
-            <dt>Що зробив</dt>
-            <dd>Цикл «форма даних → скрипт → дашборд + пояснювальна записка», всі версії в архіві.</dd>
-            <dt>Стало</dt>
-            <dd>Звіт з коментарями формується автоматично; процес передається команді і працюватиме без мене.</dd>
-          </dl>
-          <p class="story__principle">Принцип: результат працює без мене.</p>
-        </article>
-
-        <article class="story">
-          <h3>Бюджет, який збирається сам</h3>
-          <dl>
-            <dt>Було</dt>
-            <dd>Бюджет збирали вручну з банківських виписок.</dd>
-            <dt>Що зробив</dt>
-            <dd>Веб-застосунок: виписки кладуться в папку, операції класифікуються і розносяться в бюджетну таблицю.</dd>
-            <dt>Стало</dt>
-            <dd>Бюджет оновлюється без ручної розноски. Наступний крок — автоматична пояснювальна записка.</dd>
-          </dl>
-          <p class="story__principle">Принцип: цифри — для рішення, а не для ручної роботи.</p>
-        </article>
-
-        <article class="story">
-          <h3>Капітал під майбутні витрати</h3>
-          <dl>
-            <dt>Було</dt>
-            <dd>Війна, вибір інструментів звужений. Інвестиційний фонд мав вільний капітал і графік майбутніх інвестиційних витрат.</dd>
-            <dt>Що зробив</dt>
-            <dd>Обґрунтував акціонерам зміну підходу і поступово побудував портфель державних облігацій за принципом cash flow matching: погашення — під графік витрат, купони — регулярні надходження.</dd>
-            <dt>Стало</dt>
-            <dd>Гроші є тоді, коли потрібні, і працюють до цього моменту.</dd>
-          </dl>
-          <p class="story__principle">Принцип: найкращий досяжний результат у реальних умовах.</p>
-        </article>
-
-        <!-- STORY-5 -->
-        <article class="story">
-          <h3>Модель там, де активи не видно</h3>
-          <dl>
-            <dt>Було</dt>
-            <dd>Виробничий інвестпроєкт, де основні активи неможливо порахувати на складі: бюджет і грошовий потік залежать від десятків пов'язаних факторів.</dd>
-            <dt>Що зробив</dt>
-            <dd>Driver-based модель від виробничої логіки, а не від бухгалтерських даних; сценарії для рішення власника.</dd>
-            <dt>Стало</dt>
-            <dd>Власник отримав модель, з якою видно, від чого залежить результат і де ризики.</dd>
-          </dl>
-          <p class="story__principle">Принцип: цифри — для рішення.</p>
-        </article>
-
-        <!-- STORY-6: щоб прибрати, видалити весь <article> -->
-        <article class="story">
-          <h3>Управління, вбудоване в роботу</h3>
-          <dl>
-            <dt>Задача</dt>
-            <dd>Регульована фінансова компанія: повноваження власників, наглядової ради й директора існували в документах, але не в щоденній роботі.</dd>
-            <dt>Що роблю</dt>
-            <dd>Проєктую систему, де рішення реєструються, передаються на виконання і контролюються, а цифровий слід зберігається.</dd>
-            <dt>Статус</dt>
-            <dd>Завершальна стадія.</dd>
-          </dl>
-          <p class="story__principle">Принцип: контроль вбудований у роботу.</p>
-        </article>
+  <section class="section section--sand reveal" id="stories">
+    <div class="container">
+      <p class="label"><span class="label__num">03</span> — Історії</p>
+      <div class="section__head">
+        <h2>Як це виглядає на практиці</h2>
+        <p class="intro">Кілька історій з моєї роботи. Назв компаній і цифр не називаю — конфіденційність клієнтів для мене принцип.</p>
       </div>
+
+      <article class="story">
+        <header class="story__head">
+          <p class="story__count">Історія 1/6</p>
+          <h3>Власник не бачив картини</h3>
+        </header>
+        <div class="story__flow">
+          <div class="story__step"><p class="story__label">Було</p><p>Власник виробничої компанії отримував Excel з непов'язаних таблиць і постійно просив уточнень. CEO і команда витрачали 3–4 дні на кожен звіт. Замовлення було «покращити звіт».</p></div>
+          <div class="story__step"><p class="story__label">Що зробив</p><p>Перевів запит у задачу управлінської прозорості. Дворівневий дашборд: для власника — продажі, виручка, грошовий потік, дебіторка й кредиторка, бюджет, прогноз; для CEO і команди — деталізація. Команда веде 3–4 реєстри, дашборд збирається сам.</p></div>
+          <div class="story__step"><p class="story__label">Стало</p><p>Щотижневе автоматичне оновлення замість днів ручної роботи. Питання власника до звітності зникли, команда більше не готує окремі файли. Власник попросив зробити те саме для інших своїх компаній.</p></div>
+        </div>
+        <p class="story__principle">Принцип: виграють обидві сторони.</p>
+      </article>
+
+      <article class="story">
+        <header class="story__head">
+          <p class="story__count">Історія 2/6</p>
+          <h3>Звітність, яка живе без автора</h3>
+        </header>
+        <div class="story__flow">
+          <div class="story__step"><p class="story__label">Було</p><p>У компанії з управління нерухомістю власник чекав регулярної звітності, а в команди не було ні методики, ні ресурсу.</p></div>
+          <div class="story__step"><p class="story__label">Що зробив</p><p>Цикл «форма даних → скрипт → дашборд + пояснювальна записка», всі версії в архіві.</p></div>
+          <div class="story__step"><p class="story__label">Стало</p><p>Звіт з коментарями формується автоматично; процес передається команді і працюватиме без мене.</p></div>
+        </div>
+        <p class="story__principle">Принцип: результат працює без мене.</p>
+      </article>
+
+      <article class="story">
+        <header class="story__head">
+          <p class="story__count">Історія 3/6</p>
+          <h3>Бюджет, який збирається сам</h3>
+        </header>
+        <div class="story__flow">
+          <div class="story__step"><p class="story__label">Було</p><p>Бюджет збирали вручну з банківських виписок.</p></div>
+          <div class="story__step"><p class="story__label">Що зробив</p><p>Веб-застосунок: виписки кладуться в папку, операції класифікуються і розносяться в бюджетну таблицю.</p></div>
+          <div class="story__step"><p class="story__label">Стало</p><p>Бюджет оновлюється без ручної розноски. Наступний крок — автоматична пояснювальна записка.</p></div>
+        </div>
+        <p class="story__principle">Принцип: цифри — для рішення, а не для ручної роботи.</p>
+      </article>
+
+      <article class="story">
+        <header class="story__head">
+          <p class="story__count">Історія 4/6</p>
+          <h3>Капітал під майбутні витрати</h3>
+        </header>
+        <div class="story__flow">
+          <div class="story__step"><p class="story__label">Було</p><p>Війна, вибір інструментів звужений. Інвестиційний фонд мав вільний капітал і графік майбутніх інвестиційних витрат.</p></div>
+          <div class="story__step"><p class="story__label">Що зробив</p><p>Обґрунтував акціонерам зміну підходу і поступово побудував портфель державних облігацій за принципом cash flow matching: погашення — під графік витрат, купони — регулярні надходження.</p></div>
+          <div class="story__step"><p class="story__label">Стало</p><p>Гроші є тоді, коли потрібні, і працюють до цього моменту.</p></div>
+        </div>
+        <p class="story__principle">Принцип: найкращий досяжний результат у реальних умовах.</p>
+      </article>
+
+      <!-- STORY-5 -->
+      <article class="story">
+        <header class="story__head">
+          <p class="story__count">Історія 5/6</p>
+          <h3>Модель там, де активи не видно</h3>
+        </header>
+        <div class="story__flow">
+          <div class="story__step"><p class="story__label">Було</p><p>Виробничий інвестпроєкт, де основні активи неможливо порахувати на складі: бюджет і грошовий потік залежать від десятків пов'язаних факторів.</p></div>
+          <div class="story__step"><p class="story__label">Що зробив</p><p>Driver-based модель від виробничої логіки, а не від бухгалтерських даних; сценарії для рішення власника.</p></div>
+          <div class="story__step"><p class="story__label">Стало</p><p>Власник отримав модель, з якою видно, від чого залежить результат і де ризики.</p></div>
+        </div>
+        <p class="story__principle">Принцип: цифри — для рішення.</p>
+      </article>
+
+      <!-- STORY-6: щоб прибрати, видалити весь <article> -->
+      <article class="story">
+        <header class="story__head">
+          <p class="story__count">Історія 6/6</p>
+          <h3>Управління, вбудоване в роботу <span class="badge"><span class="visually-hidden">Статус: </span>Завершальна стадія.</span></h3>
+        </header>
+        <div class="story__flow">
+          <div class="story__step"><p class="story__label">Задача</p><p>Регульована фінансова компанія: повноваження власників, наглядової ради й директора існували в документах, але не в щоденній роботі.</p></div>
+          <div class="story__step"><p class="story__label">Що роблю</p><p>Проєктую систему, де рішення реєструються, передаються на виконання і контролюються, а цифровий слід зберігається.</p></div>
+        </div>
+        <p class="story__principle">Принцип: контроль вбудований у роботу.</p>
+      </article>
     </div>
   </section>
 
   <!-- PUBLICATIONS: місце під майбутній розділ «Публікації» (між історіями і форматами) -->
 
   <!-- Блок 5. Формати -->
-  <section class="section section--alt" id="formats">
-    <div class="wrap">
-      <h2>Як можемо працювати</h2>
-      <p class="intro">Формат залежить від задачі. Зазвичай починаємо з розмови про те, які рішення потрібно ухвалювати і чого для цього бракує.</p>
+  <section class="section section--light reveal" id="formats">
+    <div class="container">
+      <p class="label"><span class="label__num">04</span> — Формати</p>
+      <div class="section__head">
+        <h2>Як можемо працювати</h2>
+        <p class="intro">Формат залежить від задачі. Зазвичай починаємо з розмови про те, які рішення потрібно ухвалювати і чого для цього бракує.</p>
+      </div>
       <ul class="formats">
         <!-- FORMAT-PROJECT: щоб прибрати, видалити цей <li> -->
-        <li>
+        <li class="format">
           <h3>Проєкт</h3>
           <p>Конкретна задача з результатом і передачею команді: звітність для власника і менеджменту, бюджет і платіжний календар, фінансова модель чи оцінка інвестпроєкту.</p>
         </li>
-        <li>
+        <li class="format format--main">
           <h3>Постійний супровід (fractional CFO)</h3>
           <p>Фінансове управління на постійній основі без фінансового директора в штаті: 10–15 годин на тиждень, фіксований результат щомісяця. Бухгалтерія і податки залишаються за вашими фахівцями, я відповідаю за економіку, планування, казначейство і контроль.</p>
         </li>
-        <li>
+        <li class="format">
           <h3>Фінансовий директор</h3>
           <p>Віддалено, повна або часткова зайнятість.</p>
         </li>
@@ -212,34 +238,62 @@
   </section>
 
   <!-- Блок 6. Звідки досвід -->
-  <section class="section" id="about">
-    <div class="wrap about">
-      <h2>Звідки досвід</h2>
-      <p>Понад 20 років у фінансах: банк, брокерська компанія, інвестиційні проєкти, управління активами. Бюджетування і управлінський облік — зі старту кар'єри.</p>
-      <p>З 2007 року керую командами і компаніями. Зараз керую компанією з управління активами: інвестиційні фонди, регулятор, аудит, звітність акціонерам і наглядовій раді. В компаніях портфеля представляю акціонера — тому знаю задачу з обох боків: як директор, що звітує, і як представник власника, який звіт читає.</p>
-      <p><strong>CFA charterholder</strong> (2019). Магістр з управління проєктами, IPMA Level D.</p>
-      <p><strong>Ділюся знаннями.</strong> Викладаю власний курс з інвестування. CFA Society Ukraine: Education &amp; CPD Committee, менторство, суддя CFA Institute Research Challenge. Співавтор онлайн-курсу «Етика фахівця з фінансів та інвестицій». Публікації на LIGA.net і NV.</p>
-      <p><strong>Роблю сам.</strong> Звітність, дашборди й автоматизацію будую власноруч: Google Sheets, Apps Script, Python, AI-інструменти. Без дорогих впроваджень і додаткових аналітиків.</p>
+  <section class="section section--paper reveal" id="about">
+    <div class="container">
+      <p class="label"><span class="label__num">05</span> — Досвід</p>
+      <h2 class="section__title">Звідки досвід</h2>
+      <ol class="path">
+        <li class="path__item"><p>Понад 20 років у фінансах: банк, брокерська компанія, інвестиційні проєкти, управління активами. Бюджетування і управлінський облік — зі старту кар'єри.</p></li>
+        <li class="path__item"><p>З 2007 року керую командами і компаніями. Зараз керую компанією з управління активами: інвестиційні фонди, регулятор, аудит, звітність акціонерам і наглядовій раді. В компаніях портфеля представляю акціонера — тому знаю задачу з обох боків: як директор, що звітує, і як представник власника, який звіт читає.</p></li>
+        <li class="path__item"><p><strong>CFA charterholder</strong> (2019). Магістр з управління проєктами, IPMA Level D.</p></li>
+        <li class="path__item"><p><strong>Ділюся знаннями.</strong> Викладаю власний курс з інвестування. CFA Society Ukraine: Education &amp; CPD Committee, менторство, суддя CFA Institute Research Challenge. Співавтор онлайн-курсу «Етика фахівця з фінансів та інвестицій». Публікації на LIGA.net і NV.</p></li>
+        <li class="path__item"><p><strong>Роблю сам.</strong> Звітність, дашборди й автоматизацію будую власноруч: Google Sheets, Apps Script, Python, AI-інструменти. Без дорогих впроваджень і додаткових аналітиків.</p></li>
+      </ol>
     </div>
   </section>
 
   <!-- Блок 7. Запрошення до розмови -->
-  <section class="section section--contacts" id="contacts">
-    <div class="wrap">
-      <h2>Якщо впізнали свою ситуацію</h2>
-      <p class="contacts__text">Напишіть кілька рядків про свою задачу — відповім і запропоную коротку розмову. Якщо це задача не ваша, а вашого знайомого, буду вдячний, якщо перешлете це посилання.</p>
-      <ul class="contacts">
-        <!-- CONTACTS: email і Telegram додати сюди, коли будуть -->
-        <li><span class="contacts__label">LinkedIn</span> <a href="https://www.linkedin.com/in/gromanoff" rel="noopener">linkedin.com/in/gromanoff</a></li>
-      </ul>
+  <section class="section section--ink reveal" id="contacts">
+    <div class="container contacts">
+      <p class="label label--dark"><span class="label__num">06</span> — Контакти</p>
+      <div class="contacts__grid">
+        <div>
+          <h2>Якщо впізнали свою ситуацію</h2>
+          <p class="contacts__text">Напишіть кілька рядків про свою задачу — відповім і запропоную коротку розмову. Якщо це задача не ваша, а вашого знайомого, буду вдячний, якщо перешлете це посилання.</p>
+        </div>
+        <ul class="contacts__list">
+          <!-- CONTACTS: email і Telegram додати сюди, коли будуть (той самий формат <li>) -->
+          <li>
+            <svg class="contacts__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10.5v6M7.5 7.5v.01M11 16.5v-6M11 13c0-1.5 1-2.5 2.5-2.5S16 11.5 16 13v3.5"/></svg>
+            <span class="contacts__label">LinkedIn</span>
+            <a class="link" href="https://www.linkedin.com/in/gromanoff" rel="noopener">linkedin.com/in/gromanoff</a>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <div class="wrap">Гліб Романов, CFA · Україна, віддалено</div>
+  <div class="container footer__inner">
+    <span>Гліб Романов, CFA · Україна, віддалено</span>
+    <span class="footer__year">2026</span>
+  </div>
 </footer>
 
+<script>
+  {
+    const root = document.documentElement;
+    if (root.classList.contains('js-reveal') && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    } else {
+      root.classList.remove('js-reveal');
+    }
+  }
+</script>
 </body>
 </html>
