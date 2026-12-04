@@ -195,7 +195,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
 /* ───────── Блок 6. Звідки досвід: шкала з вехами ───────── */
 .path { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 28px; }
 .path::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--accent); }
-.path__item { position: relative; padding-left: 32px; font-size: 16px; }
+.path__item { position: relative; padding-left: 32px; font-size: 16px; max-width: calc(var(--measure) + 32px); }
 .path__item::before {
   content: ""; position: absolute; left: 0; top: 7px; width: 11px; height: 11px; border-radius: 50%;
   background: var(--paper); border: 1px solid var(--accent);
@@ -255,6 +255,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
   .story { padding: 48px 0; }
   .story__flow { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; }
   .story__step + .story__step::before { content: "→"; left: -44px; top: 22px; font-size: 20px; }
+  .story__step--wide { grid-column: span 2; }
 
   .formats { grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
   .format { padding: 36px 32px; }
@@ -266,11 +267,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
   .contacts__list { grid-column: 9 / span 4; }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   /* Горизонтальна шкала */
   .path { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding-top: 36px; }
   .path::before { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 1px; }
-  .path__item { padding-left: 0; font-size: 15.5px; }
+  .path__item { padding-left: 0; font-size: 15.5px; max-width: none; }
   .path__item::before { top: -36px; }
 }
 
