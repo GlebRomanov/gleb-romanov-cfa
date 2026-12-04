@@ -38,6 +38,11 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-
 /* Перший екран */
 .hero { padding: 44px 0 48px; border-bottom: 1px solid var(--line); }
 .hero h1 { max-width: 22ch; }
+.hero__grid { display: flex; flex-direction: column; gap: 24px; }
+.hero__photo {
+  display: block; width: 120px; height: auto; aspect-ratio: 4 / 5;
+  object-fit: cover; border-radius: var(--radius);
+}
 .hero__meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
 .hero__lead { font-size: 1.12rem; color: var(--muted); margin: 18px 0 28px; max-width: 46em; }
 
@@ -92,6 +97,9 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-
   h1 { font-size: 2.4rem; }
   h2 { font-size: 1.8rem; }
   .hero { padding: 88px 0 92px; }
+  .hero__grid { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 56px; }
+  .hero__text { flex: 1; }
+  .hero__photo { width: 280px; flex-shrink: 0; }
   .section { padding: 68px 0; }
   .cards { grid-template-columns: repeat(3, 1fr); }
   .formats { grid-template-columns: repeat(3, 1fr); gap: 22px 32px; }
