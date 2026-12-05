@@ -213,7 +213,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-
 .format--main h3 { color: #fff; }
 .format--main p { color: var(--on-ink); }
 
-.formats__note { font-size: 16px; color: var(--muted); margin-top: 24px; max-width: var(--measure); }
 .start { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
 .start__title {
   font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
