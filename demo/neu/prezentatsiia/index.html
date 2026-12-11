@@ -32,6 +32,9 @@ h2{font-size:2.9em;line-height:1.06;margin:0;font-weight:800}
 .bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .bar #pos{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
 .tip{font-weight:500;color:#8FA0B6}
+.bar .back{position:absolute;left:16px;color:#C9D3E0;text-decoration:none;font-weight:600}
+.bar .back:hover{color:#fff}
+@media (max-width:520px){.bar .back{position:fixed;top:14px;left:16px}}
 @media (max-width:520px){.tip{display:none}}
 .rotate{display:none}
 @media (orientation:portrait) and (max-width:520px){.rotate{display:block;position:fixed;left:16px;right:16px;bottom:84px;margin:0;text-align:center;color:#8FA0B6;font:500 14px/1.4 Manrope,"Segoe UI",Arial,sans-serif}}
@@ -257,6 +260,7 @@ h2{font-size:2.9em;line-height:1.06;margin:0;font-weight:800}
 </div>
 </div>
 <div class="bar">
+<a class="back" href="../../../yak-tse-pratsyuye/c1/">← До кейсу</a>
 <button id="prev" aria-label="Назад">←</button>
 <span id="pos">1 / 1</span>
 <button id="next" class="next">Далі →</button>
@@ -349,6 +353,7 @@ addEventListener('keydown', (e) => {
   if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
   if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
   if (e.key === 'Home') { pos = 0; render(); }
+  if (e.key === 'Escape') location.href = document.querySelector('.bar .back').href;
 });
 const m = /^#step-(\d+)$/.exec(location.hash);
 if (m) pos = Math.max(0, Math.min(seq.length - 1, +m[1] - 1));
