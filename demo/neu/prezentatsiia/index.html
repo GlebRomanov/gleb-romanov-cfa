@@ -11,8 +11,8 @@
 :root{--blue:#0057B8;--yellow:#FFD500;--ink:#0B2545;--muted:#4A5B73;--bg:#F7FAFD;--tint:#EAF2FB;--ytint:#FFF3B0;--line:#D5E1EE;--good:#1E7F4F;--bad:#B3261E;--xl:#217346}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#0B1626;color:var(--ink);font:16px/1.5 Manrope,"Segoe UI",Arial,sans-serif;overflow:hidden}
-.stage{position:absolute;inset:0;display:grid;place-items:center}
-.deck{width:min(100vw,177.78vh);height:min(56.25vw,100vh);position:relative;background:var(--bg);overflow:hidden;font-size:calc(min(100vw,177.78vh)/96);cursor:pointer;user-select:none}
+.stage{position:absolute;inset:0 0 72px 0;display:grid;place-items:center}
+.deck{width:min(100vw,calc((100vh - 72px) * 1.7778));height:min(56.25vw,calc(100vh - 72px));position:relative;background:var(--bg);overflow:hidden;font-size:calc(min(100vw,calc((100vh - 72px) * 1.7778))/96);cursor:pointer;user-select:none}
 .scene{position:absolute;inset:0;padding:3.2em 4em;display:flex;flex-direction:column;gap:1.4em;opacity:0;visibility:hidden;transition:opacity .45s}
 .scene.on{opacity:1;visibility:visible}
 .k{opacity:0;transform:translateY(.8em);transition:opacity .45s,transform .45s}
@@ -23,11 +23,18 @@ h2{font-size:2.9em;line-height:1.06;margin:0;font-weight:800}
 .lead{font-size:1.5em;color:var(--muted);margin:0;max-width:34em}
 .nav{position:absolute;left:0;right:0;bottom:0;height:.45em;background:rgba(11,37,69,.08)}
 .nav i{display:block;height:100%;background:var(--yellow);width:0;transition:width .3s}
-.hint{position:absolute;right:1.6em;bottom:1.1em;font-size:.9em;color:var(--muted);display:flex;gap:.6em;align-items:center}
-.hint button{font:inherit;font-size:1em;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:.5em;width:2.4em;height:2.4em;cursor:pointer}
-.hint button:focus-visible{outline:3px solid var(--blue)}
 .mark{position:absolute;left:4em;bottom:1.2em;font-size:.85em;color:#8A9BB2;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar{position:fixed;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:center;gap:14px;color:#C9D3E0;font:600 15px/1 Manrope,"Segoe UI",Arial,sans-serif}
+.bar button{font:inherit;font-size:16px;height:44px;border-radius:10px;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;min-width:48px;padding:0 14px}
+.bar .next{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:800;padding:0 22px}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bar #pos{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
+.tip{font-weight:500;color:#8FA0B6}
+@media (max-width:520px){.tip{display:none}}
+.rotate{display:none}
+@media (orientation:portrait) and (max-width:520px){.rotate{display:block;position:fixed;left:16px;right:16px;bottom:84px;margin:0;text-align:center;color:#8FA0B6;font:500 14px/1.4 Manrope,"Segoe UI",Arial,sans-serif}}
 </style>
 </head>
 <body>
@@ -247,9 +254,15 @@ h2{font-size:2.9em;line-height:1.06;margin:0;font-weight:800}
 </section>
 
 <div class="nav" aria-hidden="true"><i id="prog"></i></div>
-<div class="hint"><span id="pos">1 / 1</span><button id="prev" aria-label="Назад">◀</button><button id="next" aria-label="Далі">▶</button></div>
 </div>
 </div>
+<div class="bar">
+<button id="prev" aria-label="Назад">←</button>
+<span id="pos">1 / 1</span>
+<button id="next" class="next">Далі →</button>
+<span class="tip" id="tip">або клацайте по слайду</span>
+</div>
+<p class="rotate">Поверніть телефон горизонтально — так слайди більші</p>
 
 <script>
 {
@@ -322,11 +335,15 @@ function render(prev) {
   }
   prog.style.width = (pos / (seq.length - 1) * 100) + '%';
   posEl.textContent = (pos + 1) + ' / ' + seq.length;
+  const last = pos === seq.length - 1;
+  document.getElementById('prev').disabled = pos === 0;
+  document.getElementById('next').textContent = last ? 'Спочатку ↺' : 'Далі →';
+  document.getElementById('tip').hidden = pos > 0;
   try { history.replaceState(null, '', '#step-' + (pos + 1)); } catch (e) {}
 }
 function go(d) { const prev = seq[pos]; pos = Math.max(0, Math.min(seq.length - 1, pos + d)); render(prev); }
 document.getElementById('deck').addEventListener('click', (e) => { if (e.target.closest('button')) return; go(e.clientX < innerWidth * 0.2 ? -1 : 1); });
-document.getElementById('next').addEventListener('click', () => go(1));
+document.getElementById('next').addEventListener('click', () => { if (pos === seq.length - 1) { const prev = seq[pos]; pos = 0; render(prev); } else go(1); });
 document.getElementById('prev').addEventListener('click', () => go(-1));
 addEventListener('keydown', (e) => {
   if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
