@@ -41,20 +41,10 @@
   <section class="section section--light">
     <div class="container">
       <!--
-        Компактні картки кейсів, єдиний формат: картинка · мітка (що) · заголовок · одна строка (про що).
-        Новий кейс: скопіювати <li class="tile"> і змінити посилання, картинку, мітку, заголовок і строку.
+        Компактні картки всіх кейсів будує card.js з файлів cards/<id>.js.
+        Новий кейс: додати рядок <script src="cards/<id>.js"> нижче (порядок рядків = порядок карток).
       -->
-      <ul class="tiles">
-        <li class="tile">
-          <a class="tile__link" href="c1/">
-            <img class="tile__img" src="img/c1-dashbord.png" width="1600" height="900" alt="">
-            <span class="tile__layer">Цифри · збір</span>
-            <span class="tile__title">Бюджет за місяць — через кілька годин після виписки, а не 15-го числа</span>
-            <span class="tile__about">Банківські виписки → правила і ШІ → Google-таблиця → дашборд</span>
-            <span class="tile__more">Як це працює <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-      </ul>
+      <ul class="tiles" data-card-tiles></ul>
     </div>
   </section>
 </main>
@@ -65,5 +55,7 @@
     <span class="footer__year">2026</span>
   </div>
 </footer>
+<script src="cards/c1.js"></script>
+<script src="card.js"></script>
 </body>
 </html>

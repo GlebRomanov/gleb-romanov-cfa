@@ -45,78 +45,12 @@
     <div class="container">
 
       <!--
-        Сторінка кейсу. Наступний кейс: скопіювати папку c1/ (наприклад у c2/), замінити зміст <article>
-        і додати компактну картку на yak-tse-pratsyuye/index.html.
-        Відео (YouTube / Shorts) — у місце, позначене коментарем VIDEO.
+        Сторінка кейсу. Вміст картки — у ../cards/c1.js (дані), верстка — у ../card.js (компонент).
+        Новий кейс: файл cards/<id>.js + копія цієї папки з data-card="<id>" і своїми og-тегами
+        + рядок <script src="cards/<id>.js"> на yak-tse-pratsyuye/index.html.
       -->
-      <article class="pcard" id="c1">
-        <p class="pcard__layer">Цифри · збір</p>
-        <h1 class="pcard__title">Бюджет за місяць — через кілька годин після виписки, а не 15-го числа</h1>
-        <p class="pcard__text">Власник отримував бюджет у файлі Excel із 17 аркушів, а економіст витрачав ~6,5 години на місяць на ручне рознесення. Тепер скрипт читає банківські виписки, правила розносять 97% операцій, решту пропонує ШІ. Економіст підтверджує за 15–20 хвилин, власник і директор бачать план-факт на дашборді.</p>
-        <p class="pcard__ai"><strong>Де тут ШІ:</strong> пропонує статтю для 3% операцій, які не впізнали правила, і пояснює чому; економіст підтверджує — правило потрапляє в довідник. Готує чернетку пояснень до відхилень план-факт.</p>
-
-        <div class="pcard__gallery">
-          <figure>
-            <a href="../img/c1-bulo-excel.png" target="_blank" rel="noopener"><img src="../img/c1-bulo-excel.png" width="1600" height="900" loading="lazy" alt="Було: бюджет у файлі Excel із 17 аркушів"></a>
-            <figcaption>Було: 1 486 операцій вручну, 17 аркушів, звіт на 15-те</figcaption>
-          </figure>
-          <figure>
-            <a href="../img/c1-khto-shcho-robyt.png" target="_blank" rel="noopener"><img src="../img/c1-khto-shcho-robyt.png" width="1600" height="900" loading="lazy" alt="Схема: що робить людина, ШІ і скрипт"></a>
-            <figcaption>Людина лишається там, де потрібне рішення</figcaption>
-          </figure>
-          <figure>
-            <a href="../img/c1-dashbord.png" target="_blank" rel="noopener"><img src="../img/c1-dashbord.png" width="1600" height="900" loading="lazy" alt="Дашборд: бюджет доходів і витрат"></a>
-            <figcaption>Бюджет доходів і витрат: план і факт по місяцях</figcaption>
-          </figure>
-        </div>
-
-        <!-- VIDEO: ролик або Shorts з YouTube додати сюди -->
-
-        <div class="pcard__actions">
-          <a class="btn btn--main" href="../../demo/neu/dashbord/">Пощелкати дашборд</a>
-          <a class="btn" href="../../demo/neu/prezentatsiia/">Подивитися презентацію</a>
-          <a class="btn" href="https://docs.google.com/spreadsheets/d/1GqMdt99ZwK8OBBIBUoivdNksBdlaRxnw7RuWhzMhJpo/edit?usp=sharing" target="_blank" rel="noopener">Google-таблиця <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <details class="pcard__how">
-          <summary>Як це влаштовано</summary>
-          <div class="pcard__how-body">
-            <p><strong>Схема:</strong> банк / облікова система → папка з виписками → скрипт (читання, звірка залишків) → правила довідника → ШІ + економіст → Google-таблиця → дашборд.</p>
-            <p><strong>Інструменти:</strong> Python · Google Sheets і Apps Script · дашборд у браузері · ШІ (Claude).</p>
-            <div>
-              <p><strong>Методика:</strong></p>
-              <ol>
-                <li>Довідник статей і контрагентів.</li>
-                <li>Правила за словами в призначенні платежу, потім за контрагентом.</li>
-                <li>Перевірка напрямку платежу.</li>
-                <li>ШІ пропонує — людина підтверджує — правило дописується.</li>
-                <li>Звірка залишків з банком щомісяця.</li>
-              </ol>
-            </div>
-            <figure class="code">
-              <figcaption>roznesty.py · функція <code>classify</code></figcaption>
-<pre><code>def classify(op):
-    text = op['purpose'].lower()
-    for words, art in WORDS:                           # 1) технічні і особливі платежі
-        if words in text:
-            return art, 'слова'
-    art = BY_CODE.get(op['code']) or BY_NAME.get(op['cpty'])   # 2) контрагент
-    if art:
-        inflow = art.startswith('Н')
-        if (op['amount'] &gt; 0) != inflow and not art.startswith('Т'):
-            return None, 'напрямок не той'             # 3) підозріле — людині
-        return art, 'довідник'
-    if op['account'] == 'R3' and op['amount'] &lt; 0:     # 4) валютне списання — імпорт комірок
-        return 'В1', 'рахунок'
-    return None, 'немає в довіднику'
-</code></pre>
-            </figure>
-            <p><a class="link pcard__more" href="../../demo/neu/pid-kapotom/">Усі скрипти і промпти <span aria-hidden="true">→</span></a></p>
-          </div>
-        </details>
-
-        <p class="pcard__note">Компанія «Незламна Енергія України» вигадана, дані синтетичні.</p>
-      </article>
+      <div data-card="c1"></div>
+      <noscript><p>Увімкніть JavaScript, щоб побачити картку. Демо: <a href="../../demo/neu/dashbord/">дашборд</a>, <a href="../../demo/neu/prezentatsiia/">презентація</a>.</p></noscript>
 
     </div>
   </section>
@@ -128,5 +62,7 @@
     <span class="footer__year">2026</span>
   </div>
 </footer>
+<script src="../cards/c1.js"></script>
+<script src="../card.js"></script>
 </body>
 </html>

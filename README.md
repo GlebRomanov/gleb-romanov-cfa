@@ -15,7 +15,7 @@
 | `og-image-en.png` | Те саме англійською |
 | `portfolio.html` | Переадресація на `yak-tse-pratsyuye/` |
 | `publications.html` | «Публікації» (поки заготовка) |
-| `yak-tse-pratsyuye/` | «Як це працює» (Портфоліо): компактні картки кейсів; кожен кейс — своя сторінка (`c1/`). Новий кейс — скопіювати `c1/` і додати картку `<li class="tile">` |
+| `yak-tse-pratsyuye/` | «Як це працює» (Портфоліо). Картка кейсу — один компонент `card.js`; дані кожного кейсу — окремий файл `cards/<id>.js` (13 полів шаблону). Новий кейс: файл `cards/<id>.js` + копія папки `c1/` з `data-card="<id>"` і своїми og-тегами + рядок `<script src="cards/<id>.js">` у `yak-tse-pratsyuye/index.html` |
 | `demo/neu/` | Демо до Ц1 (дашборд, презентація, скрипти) — як є, не переробляти |
 | `en/` | Англійська версія: `index.html`, `portfolio.html`, `publications.html` |
 

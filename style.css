@@ -352,6 +352,30 @@ body.page main { flex: 1; }
 .page-head__back { font-size: 15px; font-weight: 500; }
 .page-head__back a { color: var(--on-ink); }
 
+/* Картка кейсу v2: єдиний компонент (yak-tse-pratsyuye/card.js) */
+.pcard__layer { justify-self: start; background: var(--tint); padding: 4px 10px; }
+.pcard__rows { margin: 4px 0 0; display: grid; max-width: 880px; border-top: 1px solid var(--line); }
+.pcard__row { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pcard__row dt { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.pcard__row dd { margin: 0; }
+.pcard__row:last-child dd { font-weight: 500; color: var(--ink); }
+.pcard__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 880px; }
+.pcard__fact { display: grid; gap: 4px; padding: 14px 14px 12px; border: 1px solid var(--line); border-top: 2px solid var(--accent); background: #fff; }
+.pcard__fact-num { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 3vw, 32px); line-height: 1.1; color: var(--ink); white-space: nowrap; }
+.pcard__fact-cap { font-size: 13px; line-height: 1.35; color: var(--muted); }
+.pcard__video {
+  display: flex; align-items: center; gap: 12px; margin: 0; padding: 14px 18px; max-width: 880px;
+  border: 1px dashed var(--line); color: var(--muted); font-size: 15px; text-decoration: none; background: var(--paper);
+}
+.pcard__video--on { border-style: solid; color: var(--ink); font-weight: 500; }
+.pcard__video-icon { width: 28px; height: 28px; border-radius: 50%; border: 1px solid currentColor; position: relative; flex: none; }
+.pcard__video-icon::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 8px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.pcard__how-part h2 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.pcard__how-part ol { margin: 0; }
+.pcard__actions { display: grid; grid-template-columns: 1fr 1fr; }
+.pcard__actions .btn { justify-content: center; }
+.pcard__actions .btn--main { grid-column: 1 / -1; }
+
 /* ───────── Планшет і десктоп: сітка 12 колонок ───────── */
 @media (min-width: 760px) {
   .section { padding: 104px 0; }
@@ -363,6 +387,11 @@ body.page main { flex: 1; }
   .topbar__lang { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, 0.2); }
   .page-head { padding-bottom: 88px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pcard__actions { display: flex; }
+  .pcard__actions .btn--main { grid-column: auto; }
+  .pcard__row { grid-template-columns: 120px 1fr; gap: 20px; align-items: baseline; }
+  .pcard__facts { gap: 16px; }
+  .pcard__fact { padding: 18px 20px 16px; }
   .pcard__gallery { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
   .page-head__inner { padding-top: 72px; }
   .hero__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
