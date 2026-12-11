@@ -1,6 +1,7 @@
 # Гліб Романов, CFA — лендинг-профіль
 
-Одна статична сторінка українською мовою: `index.html` + `style.css`, без фреймворків, аналітики й cookie.
+Одна статична сторінка українською мовою: `index.html` + `style.css`, без фреймворків і cookie.
+Відвідування рахує GoatCounter (без cookie): https://glebromanov.goatcounter.com — фільтр шляхів `gleb-romanov-cfa`.
 Публікується через GitHub Pages з гілки `main`, корінь репозиторію.
 
 ## Файли
