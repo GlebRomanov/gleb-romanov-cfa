@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEU · Як це влаштовано</title>
+<meta name="claude:search" content="Сторінка «під капотом» для кейсу бюджету з банківських виписок: п'ять фрагментів — читання виписок, рознесення за правилами, промпт ШІ для нерозпізнаних операцій, оформлення Google-таблиці, промпт ШІ для пояснення відхилень. Синьо-жовтий стиль, блоки коду з кнопкою копіювання. Дані вигаданої компанії.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7FAFD,#0B1626);--card:light-dark(#fff,#13233A);--ink:light-dark(#0B2545,#E8EEF6);--mut:light-dark(#4A5B73,#A9B8CC);--blue:light-dark(#0057B8,#5AA7FF);--line:light-dark(#D5E1EE,#24395A);--y:#FFD500;--yt:light-dark(#FFF3B0,#3A3210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}h2{font-size:26px;line-height:1.1;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#0B2545;color:#fff;padding:40px 0 36px}
+header .w{display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand svg{width:40px;height:40px}
+header p.l{margin:0;color:#BFD0E6;font-size:18px;max-width:46em}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.fl{background:#0057B8;color:#fff;text-decoration:none;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-weight:700;min-height:44px}
+.fl b{color:#FFD500;font-size:22px}.fl small{opacity:.8;font-weight:600}
+.fl.ai{background:#FFD500;color:#0B2545}.fl.ai b{color:#0B2545}
+.fl:focus-visible{outline:3px solid #fff}
+.note{font-size:13px;color:#8A9BB2;margin:0}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}}
+</style>
+<header><div class="w">
+<div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#0057B8"/><rect x="18" y="72" width="16" height="30" rx="4" fill="#fff" opacity=".55"/><rect x="41" y="56" width="16" height="46" rx="4" fill="#fff" opacity=".75"/><rect x="64" y="38" width="16" height="64" rx="4" fill="#fff"/><rect x="87" y="16" width="16" height="86" rx="4" fill="#FFD500"/></svg>NEU · Бюджет із виписок</div>
+<h1>Як це влаштовано</h1>
+<p class="l">Три скрипти і два промпти між банком і дашбордом. Правила роблять повторюване, ШІ — те, що правилами не покрито, людина підтверджує.</p>
+<nav class="flow"><a href="#read" class="fl "><b>1</b>Читаємо виписки<small>Скрипт</small></a><a href="#rules" class="fl "><b>2</b>Розносимо за правилами<small>Скрипт</small></a><a href="#ai" class="fl ai"><b>3</b>ШІ пропонує статтю<small>ШІ</small></a><a href="#sheet" class="fl "><b>4</b>Оформлюємо таблицю<small>Скрипт</small></a><a href="#why" class="fl ai"><b>5</b>ШІ пояснює відхилення<small>ШІ</small></a></nav>
+<p class="note">Фрагменти скорочені для читання. Дані — вигаданої компанії «Незламна Енергія України», синтетичні.</p>
+</div></header>
+<style>
+main.w{padding-top:32px;padding-bottom:48px;display:grid;gap:28px}
+.sn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:24px;align-items:start;scroll-margin-top:16px}
+.meta{display:grid;gap:10px;position:sticky;top:16px}
+.meta p{margin:0;color:var(--mut)}
+.tag{font-weight:800;color:var(--blue)!important}.tag.ai{color:light-dark(#8A6A00,#FFD500)!important}
+.res{background:var(--yt);color:var(--ink)!important;border-radius:10px;padding:8px 12px;font-weight:700}
+.code{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut);font-weight:600}
+.cp{font:inherit;font-weight:700;color:#fff;background:#0057B8;border:0;border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+.cp:focus-visible{outline:3px solid var(--y)}
+pre{margin:0;padding:16px;overflow-x:auto;font:13.5px/1.55 "JetBrains Mono",Consolas,monospace;white-space:pre}
+@media(max-width:860px){.sn{grid-template-columns:1fr}.meta{position:static}}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--mut);font-size:14px}
+</style>
+<main class="w"><section id="read" class="sn"><div class="meta"><p class="tag ">1 · Скрипт</p><h2>Читаємо виписки</h2><p>Бере всі CSV з папки, перетворює суми і перевіряє, що кожен залишок сходиться з попереднім.</p><p class="res">На даних NEU: 1 486 операцій, розривів у залишках — 0</p></div>
+<div class="code"><div class="bar"><span>chytaty_vypysky.py · Python</span><button class="cp" type="button">Копіювати</button></div><pre><code># 1. Читаємо виписки з папки і звіряємо залишки з банком.
+# Вхід: CSV з клієнт-банку (роздільник «;», десяткова кома, UTF-8 з BOM).
+import csv, pathlib
+
+def number(s):                      # &quot;14 537 247,38&quot; -&gt; 14537247.38
+    return float(s.replace(&#x27; &#x27;, &#x27;&#x27;).replace(&#x27;,&#x27;, &#x27;.&#x27;)) if s else 0.0
+
+def read_folder(folder):
+    ops, bad = [], []
+    for f in sorted(pathlib.Path(folder).glob(&#x27;*.csv&#x27;)):
+        rows = list(csv.DictReader(open(f, encoding=&#x27;utf-8-sig&#x27;), delimiter=&#x27;;&#x27;))
+        prev = None
+        for r in rows:
+            amount = number(r[&#x27;Зарахування&#x27;]) - number(r[&#x27;Списання&#x27;])
+            balance = number(r[&#x27;Залишок&#x27;])
+            if prev is not None and abs(prev + amount - balance) &gt; 0.01:
+                bad.append((f.name, r[&#x27;Номер документа&#x27;]))   # залишок не сходиться
+            prev = balance
+            ops.append({&#x27;date&#x27;: r[&#x27;Дата операції&#x27;], &#x27;account&#x27;: f.stem.split(&#x27;_&#x27;)[1],
+                        &#x27;cpty&#x27;: r[&#x27;Контрагент&#x27;], &#x27;code&#x27;: r[&#x27;Код контрагента&#x27;],
+                        &#x27;purpose&#x27;: r[&#x27;Призначення платежу&#x27;], &#x27;amount&#x27;: amount})
+    return ops, bad
+
+if __name__ == &#x27;__main__&#x27;:
+    ops, bad = read_folder(&#x27;vypysky&#x27;)
+    print(f&#x27;Операцій: {len(ops)}; розривів у залишках: {len(bad)}&#x27;)
+</code></pre></div></section><section id="rules" class="sn"><div class="meta"><p class="tag ">2 · Скрипт</p><h2>Розносимо за правилами</h2><p>Спершу особливі слова в призначенні, потім довідник контрагентів, потім перевірка напрямку. Що не впізнали — у чергу.</p><p class="res">На даних NEU: 97% операцій правилами, 44 — у черзі для ШІ</p></div>
+<div class="code"><div class="bar"><span>roznesty.py · Python</span><button class="cp" type="button">Копіювати</button></div><pre><code># 2. Розносимо операції по статтях: спершу слова, потім довідник контрагентів.
+# Що не розпізнали правила — у чергу для ШІ, далі підтверджує економіст.
+import csv
+from chytaty_vypysky import read_folder
+
+def load(name):
+    return list(csv.reader(open(name, encoding=&#x27;utf-8&#x27;), delimiter=&#x27;;&#x27;))[1:]
+
+WORDS = load(&#x27;slova.csv&#x27;)                              # [слова, стаття]
+CPTY = load(&#x27;kontragenty.csv&#x27;)                         # [назва, код, тип, стаття]
+BY_CODE = {code: art for _, code, _, art in CPTY}
+BY_NAME = {name: art for name, _, _, art in CPTY}     # податки, зарплата: без коду
+
+def classify(op):
+    text = op[&#x27;purpose&#x27;].lower()
+    for words, art in WORDS:                           # 1) технічні і особливі платежі
+        if words in text:
+            return art, &#x27;слова&#x27;
+    art = BY_CODE.get(op[&#x27;code&#x27;]) or BY_NAME.get(op[&#x27;cpty&#x27;])   # 2) контрагент
+    if art:
+        inflow = art.startswith(&#x27;Н&#x27;)
+        if (op[&#x27;amount&#x27;] &gt; 0) != inflow and not art.startswith(&#x27;Т&#x27;):
+            return None, &#x27;напрямок не той&#x27;             # 3) підозріле — людині
+        return art, &#x27;довідник&#x27;
+    if op[&#x27;account&#x27;] == &#x27;R3&#x27; and op[&#x27;amount&#x27;] &lt; 0:     # 4) валютне списання — імпорт комірок
+        return &#x27;В1&#x27;, &#x27;рахунок&#x27;
+    return None, &#x27;немає в довіднику&#x27;
+
+ops, _ = read_folder(&#x27;vypysky&#x27;)
+queue = [op for op in ops if classify(op)[0] is None]
+print(f&#x27;Правилами: {1 - len(queue) / len(ops):.0%}; у черзі для ШІ: {len(queue)}&#x27;)
+</code></pre></div></section><section id="ai" class="sn"><div class="meta"><p class="tag ai">3 · ШІ</p><h2>ШІ пропонує статтю</h2><p>Для операцій із черги ШІ пропонує статтю, впевненість і пояснення в одне речення. Економіст підтверджує — правило йде в довідник.</p><p class="res">На даних NEU: 44 пропозиції, економіст виправив одну</p></div>
+<div class="code"><div class="bar"><span>prompt_nerozpiznane.md · Промпт</span><button class="cp" type="button">Копіювати</button></div><pre><code># Промпт ШІ: стаття для нерозпізнаної операції
+
+Ти — помічник економіста виробничої компанії. Правила довідника не змогли рознести ці банківські операції. Для кожної операції запропонуй статтю бюджету з довідника.
+
+## Що є на вході
+- `statti` — довідник статей: код, назва, розділ, коментар.
+- `kontragenty` — відомі контрагенти та їхні звичні статті.
+- `pryklady` — 20 останніх операцій, які підтвердив економіст (як рознесено раніше).
+- `operatsii` — операції в черзі: дата, рахунок, контрагент, код, призначення платежу, сума (плюс — надходження, мінус — списання), причина потрапляння в чергу.
+
+## Як думати
+1. Напрямок важливий: надходження — лише статті «Н», списання — лише «В», технічні перекази — «Т», виплати власнику — «Ф».
+2. Шукай підказки в такому порядку: призначення платежу → тип контрагента (ТОВ, ФОП, фізособа, держоргани) → сума (чи дорівнює вона ціні товару або ставці послуги) → схожі підтверджені операції.
+3. Повернення, передоплати, помилкові платежі — це не виручка і не витрата за звичною статтею контрагента.
+4. Якщо операцію треба розділити на кілька статей, не діли її сам: напиши «розділити» і поясни чому.
+5. Не вигадуй статей, яких немає в довіднику. Якщо підказок мало — дай низьку впевненість, а не красиву відповідь.
+
+## Відповідь — лише JSON, по одному об&#x27;єкту на операцію
+```json
+{&quot;id&quot;: 17, &quot;stattia&quot;: &quot;В12&quot;, &quot;vpevnenist&quot;: 0.68,
+ &quot;chomu&quot;: &quot;ФОП, сума кратна ставці монтажу; раніше такі платежі — монтажникам&quot;,
+ &quot;nove_pravylo&quot;: &quot;Код 3348901276 → В12&quot;}
+```
+- `vpevnenist` від 0 до 1; нижче 0.6 — економіст перевіряє обов&#x27;язково.
+- `chomu` — одне речення, яке економіст прочитає за 5 секунд.
+- `nove_pravylo` — запропоноване правило для довідника, якщо такі операції повторюватимуться; інакше `null`.
+
+Останнє слово — за економістом: він підтверджує або виправляє, і правило додається до довідника. Наступного місяця така операція вже не потрапить у чергу.
+</code></pre></div></section><section id="sheet" class="sn"><div class="meta"><p class="tag ">4 · Скрипт</p><h2>Оформлюємо таблицю</h2><p>Кнопка в меню Google-таблиці: кольори, формати чисел, жовта підсвітка відхилень понад 5%.</p><p class="res">Один клік після оновлення даних</p></div>
+<div class="code"><div class="bar"><span>oformyty.gs · Apps Script</span><button class="cp" type="button">Копіювати</button></div><pre><code>// 3. Оформлення аркуша «Бюджет» у Google-таблиці (Apps Script).
+// Кольори NEU, формати чисел, підсвітка відхилень понад 5%.
+const BLUE = &#x27;#0057B8&#x27;, YELLOW = &#x27;#FFF3B0&#x27;, INK = &#x27;#0B2545&#x27;;
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu(&#x27;NEU&#x27;).addItem(&#x27;Оформити бюджет&#x27;, &#x27;formatBudget&#x27;).addToUi();
+}
+
+function formatBudget() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(&#x27;Бюджет&#x27;);
+  const last = sh.getLastRow();
+  sh.getRange(&#x27;A1&#x27;).setFontSize(14).setFontWeight(&#x27;bold&#x27;).setFontColor(INK);
+  sh.getRange(&#x27;A4:G4&#x27;).setBackground(BLUE).setFontColor(&#x27;#FFFFFF&#x27;).setFontWeight(&#x27;bold&#x27;);
+  sh.getRange(5, 4, last - 4, 3).setNumberFormat(&#x27;#,##0;(#,##0);&quot;–&quot;&#x27;);   // План, Факт, Відхилення
+  sh.getRange(5, 7, last - 4, 1).setNumberFormat(&#x27;0.0%;(0.0%);&quot;–&quot;&#x27;);
+  sh.getRange(last, 1, 1, 7).setFontWeight(&#x27;bold&#x27;).setBorder(true, null, null, null, null, null);
+  sh.setFrozenRows(4);
+
+  const dev = sh.getRange(5, 7, last - 5, 1);                               // без рядка «Разом»
+  const rule = SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied(&#x27;=ABS($G5)&gt;0.05&#x27;)                                 // відхилення &gt; 5%
+    .setBackground(YELLOW).setFontColor(INK).setBold(true)
+    .setRanges([dev]).build();
+  sh.setConditionalFormatRules([rule]);
+}
+</code></pre></div></section><section id="why" class="sn"><div class="meta"><p class="tag ai">5 · ШІ</p><h2>ШІ пояснює відхилення</h2><p>Чернетка для власника і директора: висновок, три головні відхилення з причинами, що вирішити. Перевіряє економіст.</p><p class="res">До 120 слів, тільки цифри з даних</p></div>
+<div class="code"><div class="bar"><span>prompt_vidkhylennia.md · Промпт</span><button class="cp" type="button">Копіювати</button></div><pre><code># Промпт ШІ: чернетка пояснень до відхилень план-факт
+
+Ти готуєш для власника і директора виробничої компанії коротку чернетку: що відбулося з бюджетом за місяць і чому. Чернетку перевіряє економіст, і лише потім її бачить власник.
+
+## Що є на вході
+- `biudzhet` — план і факт за місяць і з початку року по статтях доходів і витрат.
+- `fakty` — натуральні показники: обсяги продажу за продуктами, ціни закупівлі, брак, курс.
+- `komentari` — що відомо від команди (події місяця: поломка, новий контракт, затримка виплат).
+
+## Що написати
+1. Один рядок висновку: місяць кращий чи гірший за план і на скільки (чистий прибуток).
+2. Три найбільші відхилення, кожне — одним реченням за схемою «стаття: +/− сума (%) — причина». Причину розклади на фактори, де це можливо: обсяг, ціна, курс, брак, разова подія.
+3. Що потребує рішення: одне-два питання до власника або директора. Якщо таких немає — так і напиши.
+
+## Правила
+- Тільки цифри з вхідних даних; нічого не округлюй до «приблизно» і не вигадуй причин. Якщо причини немає в `fakty` чи `komentari` — напиши «причина не встановлена, уточнити у …».
+- Відхилення менше 5% і менше 100 тис. грн не коментуй.
+- Мова проста, без бухгалтерських термінів. До 120 слів.
+
+## Приклад рядка
+«Комірки: +3,8 млн грн (+9%) — ціна закупівлі зросла з березня на 8%, обсяг за планом.»
+</code></pre></div></section></main>
+<footer><div class="w">Незламна енергія для Незламних · Демо-кейс: бюджет доходів і витрат із банківських виписок без ІТ-проєкту</div></footer>
+<script>{
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.closest('.code').querySelector('code').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Скопійовано';}catch(e){b.textContent='Не вдалося';}
+  setTimeout(()=>b.textContent='Копіювати',1600);
+}));
+}</script>
+</body></html>

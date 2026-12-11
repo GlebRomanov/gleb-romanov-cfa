@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEU · Бюджет 2026: план і факт</title>
+<meta name="description" content="Демо-дашборд: бюджет доходів і витрат, рух грошей і контроль якості рознесення банківських виписок. Вигадана компанія, синтетичні дані.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7FAFD,#0B1626);--card:light-dark(#FFFFFF,#13233A);--ink:light-dark(#0B2545,#E8EEF6);--mut:light-dark(#4A5B73,#A9B8CC);--line:light-dark(#D5E1EE,#24395A);--blue:light-dark(#0057B8,#5AA7FF);--plan:light-dark(#8A9BB2,#6F82A0);--y:#FFD500;--yt:light-dark(#FFF3B0,#3A3210);--good:light-dark(#1E7F4F,#5BC48C);--bad:light-dark(#B3261E,#F08A82);--tint:light-dark(#EAF2FB,#182C47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font-size:22px;margin:0;line-height:1.15}h2{font-size:17px;margin:0 0 10px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hd{display:flex;align-items:center;gap:12px;padding-top:12px;flex-wrap:wrap}
+.hd svg{width:36px;height:36px;flex:none}
+.hd .sub{margin-left:auto;font-size:13px;color:var(--mut)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
+nav.tabs a{padding:10px 12px;text-decoration:none;color:var(--mut);font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--y)}
+.per{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px}
+.per button,nav.tabs a{flex:none}
+.per button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer;font-weight:600;white-space:nowrap}
+.per button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+<header><div class="w">
+<div class="hd"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#0057B8"/><rect x="18" y="72" width="16" height="30" rx="4" fill="#fff" opacity=".55"/><rect x="41" y="56" width="16" height="46" rx="4" fill="#fff" opacity=".75"/><rect x="64" y="38" width="16" height="64" rx="4" fill="#fff"/><rect x="87" y="16" width="16" height="86" rx="4" fill="#FFD500"/></svg><h1>NEU · Бюджет 2026: план і факт</h1><span class="sub">Демо: компанія вигадана, дані синтетичні</span></div>
+<nav class="tabs" aria-label="Вкладки"><a href="#budget">Бюджет доходів і витрат</a><a href="#cash">Рух грошей</a><a href="#pidkapotom">Під капотом</a></nav>
+<div class="per" id="per" role="group" aria-label="Період"></div>
+</div></header>
+
+<style>
+main{padding:16px 0 40px}
+.view{display:none;gap:16px}.view.on{display:grid}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kc p{margin:0}.kc .l{color:var(--mut);font-size:13px;font-weight:600}.kc .v{font-size:30px;font-weight:800;line-height:1.15}.kc .s{font-size:13px;color:var(--mut)}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pn .cap{margin:0 0 8px;color:var(--mut);font-size:13px}
+.ch{width:100%;height:240px;display:block}
+.ch text{font:12px Manrope,sans-serif;fill:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);text-align:right;font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child{text-align:left}
+tr.sec td{background:var(--tint);font-weight:800;color:var(--ink)}
+tr.ar{cursor:pointer}tr.ar:hover td{background:var(--yt)}tr.ar.sel td{background:var(--yt);font-weight:700}
+.ex{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
+.ex i{display:inline-block;height:6px;border-radius:3px;background:var(--blue)}
+.ex i.o{background:var(--bad)}
+.scroll{overflow-x:auto}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-bottom:4px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:6px;background:var(--c)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.flow div{background:var(--tint);border-radius:10px;padding:10px;font-size:13px}
+.flow div b{display:block;font-size:20px}
+.flow .ai{background:var(--yt)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
+.links a.s{background:var(--card);color:var(--blue);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mut);margin:0}
+@media(max-width:860px){.kp{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.kc .v{font-size:24px}}
+@media(max-width:600px){table{font-size:13px}.hide-s{display:none}header{position:static}.hd .sub{margin-left:0;width:100%}}
+</style>
+<main class="w">
+
+<section class="view" id="v-budget" aria-label="Бюджет доходів і витрат">
+<div class="kp" id="b-kpi"></div>
+<div class="pn"><h2 id="b-ch-t">Чистий прибуток по місяцях, млн грн</h2><div class="legend"><span style="--c:var(--blue)">Факт</span><span style="--c:var(--plan)">План</span></div><svg class="ch" id="b-ch" role="img" aria-label="Чистий прибуток по місяцях: план і факт"></svg><p class="cap">Клік по місяцю — бюджет за цей місяць.</p></div>
+<div class="two">
+<div class="pn"><h2 id="b-tb-t">Статті бюджету, тис. грн</h2><div class="scroll"><table class="num"><thead><tr><th>Стаття</th><th>План</th><th>Факт</th><th class="hide-s">Відхилення</th><th>Виконання</th></tr></thead><tbody id="b-tb"></tbody></table></div></div>
+<div class="pn"><h2 id="b-a-t">Стаття по місяцях</h2><div class="legend"><span style="--c:var(--blue)">Факт</span><span style="--c:var(--plan)">План</span></div><svg class="ch" id="b-a" role="img" aria-label="Вибрана стаття по місяцях"></svg><p class="cap">Клік по рядку таблиці — динаміка статті.</p></div>
+</div>
+</section>
+
+<section class="view" id="v-cash" aria-label="Рух грошей">
+<div class="kp" id="c-kpi"></div>
+<div class="pn"><h2>Залишок грошей на кінець місяця, млн грн</h2><div class="legend"><span style="--c:var(--blue)">Факт</span><span style="--c:var(--plan)">План</span></div><svg class="ch" id="c-ch" role="img" aria-label="Залишок грошей по місяцях"></svg><p class="cap">Жовтень: маркетплейс затримав виплати — мінімум року. Грудень: передоплата великого контракту.</p></div>
+<div class="pn"><h2>Рух грошей за групами, тис. грн</h2><div class="scroll"><table class="num"><thead><tr><th>Група / стаття</th><th>План</th><th>Факт</th><th>Відхилення</th></tr></thead><tbody id="c-tb"></tbody></table></div></div>
+</section>
+
+<section class="view" id="v-pidkapotom" aria-label="Під капотом">
+<div class="kp" id="q-kpi"></div>
+<div class="pn"><h2>Як цифри потрапляють у дашборд</h2>
+<div class="flow"><div><b>1</b>Виписки 3 рахунків (CSV) — у папку</div><div><b>2</b>Скрипт читає і звіряє залишки</div><div><b>3</b>Правила довідника розносять 97%</div><div class="ai"><b>4</b>ШІ пропонує статтю для решти, економіст підтверджує</div><div><b>5</b>Google-таблиця → цей дашборд</div></div></div>
+<div class="pn"><h2>Якість рознесення по місяцях</h2><div class="scroll"><table class="num"><thead><tr><th>Місяць</th><th>Операцій</th><th>За контрагентом</th><th>За словами</th><th>Для ШІ</th><th>Правилами, %</th><th>Звірка</th></tr></thead><tbody id="q-tb"></tbody></table></div></div>
+<div class="pn"><h2>Подивитися самому</h2><div class="links"><a href="https://docs.google.com/spreadsheets/d/1GqMdt99ZwK8OBBIBUoivdNksBdlaRxnw7RuWhzMhJpo/edit?usp=sharing">Google-таблиця</a><a class="s" href="../pid-kapotom/">Скрипти і промпти</a><a class="s" href="../prezentatsiia/">Презентація</a></div></div>
+</section>
+<p class="note">Компанія «Незламна Енергія України» вигадана, усі дані синтетичні. Суми — без ПДВ (бюджет) і з ПДВ (рух грошей).</p>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const D = {"pa":{"Р1":["Виручка: системи B2B 50 кВт·год","Доходи"],"Р2":["Виручка: модулі 5 кВт·год інтеграторам","Доходи"],"Р3":["Виручка: металовироби та послуги П1","Доходи"],"Р4":["Виручка онлайн: NEU Home 10 кВт·год","Доходи"],"Р5":["Виручка онлайн: NEU Go 1 і 2 кВт·год","Доходи"],"С1":["Матеріали: комірки","Собівартість"],"С2":["Матеріали: BMS, інвертори, комплектуючі","Собівартість"],"С3":["Матеріали: сталь і порошкова фарба (П1)","Собівартість"],"С4":["Пряма праця виробництва (відрядна) з ЄСВ","Собівартість"],"С5":["Енергія і паливо виробництва","Собівартість"],"С6":["Оренда цеху","Собівартість"],"С7":["Брак і списання","Собівартість"],"К1":["Реклама онлайн","Комерційні витрати"],"К2":["Комісії маркетплейсу та еквайрингу","Комерційні витрати"],"К3":["Доставка клієнтам","Комерційні витрати"],"К4":["Гарантія і повернення (логістика, ремонт)","Комерційні витрати"],"К5":["Монтаж B2B (підрядники)","Комерційні витрати"],"К6":["Персонал продажів і онлайн з ЄСВ","Комерційні витрати"],"А1":["Адміністративний персонал з ЄСВ","Адміністративні витрати"],"А2":["IT, зв'язок, програми","Адміністративні витрати"],"А3":["Банківські послуги","Адміністративні витрати"],"А4":["Інші адміністративні","Адміністративні витрати"],"D1":["Амортизація обладнання","Амортизація, курсові, податок"],"F1":["Курсові різниці","Амортизація, курсові, податок"],"T1":["Податок на прибуток 18%","Амортизація, курсові, податок"]},"p":[[1,"Р1",9100000,9118852],[1,"Р2",3570000,3298000],[1,"Р3",362000,361030],[1,"Р4",3225264,3142930],[1,"Р5",5904047,5905730],[1,"С1",5674388,5494419],[1,"С2",6923166,6850270],[1,"С3",416846,411404],[1,"С4",972718,972649],[1,"С5",321933,321378],[1,"С6",340000,340000],[1,"С7",11007,10823],[1,"К1",1115693,1097729],[1,"К2",871876,860991],[1,"К3",197390,192770],[1,"К4",66628,65909],[1,"К5",336000,336000],[1,"К6",638029,636202],[1,"А1",551440,551440],[1,"А2",58000,58000],[1,"А3",7217,7217],[1,"А4",120000,170000],[1,"D1",316667,316667],[1,"F1",-20242,-2855],[1,"T1",583660,564395],[2,"Р1",7800000,9076269],[2,"Р2",3332000,3332000],[2,"Р3",362000,342936],[2,"Р4",2610928,2612511],[2,"Р5",5034283,5258899],[2,"С1",4944666,5153981],[2,"С2",5886715,6410895],[2,"С3",375982,381605],[2,"С4",971659,969600],[2,"С5",317371,318931],[2,"С6",340000,340000],[2,"С7",9806,10050],[2,"К1",959717,735074],[2,"К2",748899,745154],[2,"К3",170880,173540],[2,"К4",60389,61204],[2,"К5",288000,336000],[2,"К6",622171,624243],[2,"А1",551440,551440],[2,"А2",58000,58000],[2,"А3",7223,7223],[2,"А4",120000,92200],[2,"D1",316667,316667],[2,"F1",14476,-7237],[2,"T1",427527,601928],[3,"Р1",6500000,6519761],[3,"Р2",2618000,2788000],[3,"Р3",362000,343968],[3,"Р4",1535840,1630840],[3,"Р5",2927773,3060991],[3,"С1",3501234,3787718],[3,"С2",4197195,4282738],[3,"С3",305218,299973],[3,"С4",927400,936002],[3,"С5",254193,254096],[3,"С6",340000,340000],[3,"С7",8233,7984],[3,"К1",560757,817815],[3,"К2",414599,434096],[3,"К3",102750,104260],[3,"К4",44430,44912],[3,"К5",240000,276000],[3,"К6",581610,582834],[3,"А1",551440,551440],[3,"А2",58000,58000],[3,"А3",7229,7229],[3,"А4",120000,120000],[3,"D1",316667,316667],[3,"F1",10213,-11669],[3,"T1",252440,204024],[4,"Р1",5200000,5228347],[4,"Р2",2142000,1972000],[4,"Р3",362000,336133],[4,"Р4",1151880,1088546],[4,"Р5",2101660,2061992],[4,"С1",2752722,2781676],[4,"С2",3251097,3187585],[4,"С3",267867,253896],[4,"С4",916758,912576],[4,"С5",155496,155128],[4,"С6",340000,340000],[4,"С7",7249,6902],[4,"К1",404781,389954],[4,"К2",287019,303788],[4,"К3",75190,92160],[4,"К4",38191,37598],[4,"К5",192000,192000],[4,"К6",565753,564245],[4,"А1",551440,551440],[4,"А2",58000,58000],[4,"А3",7235,7235],[4,"А4",120000,120000],[4,"D1",316667,316667],[4,"F1",-2887,1421],[4,"T1",117533,74654],[5,"Р1",3900000,3877443],[5,"Р2",1666000,1564000],[5,"Р3",362000,347730],[5,"Р4",844712,839170],[5,"Р5",1678094,1736912],[5,"С1",2130664,2241886],[5,"С2",2461200,2464200],[5,"С3",236453,235512],[5,"С4",872014,876619],[5,"С5",154675,154364],[5,"С6",340000,340000],[5,"С7",6979,6854],[5,"К1",302737,297730],[5,"К2",248019,249610],[5,"К3",56370,55160],[5,"К4",34109,33909],[5,"К5",144000,144000],[5,"К6",555378,554869],[5,"А1",551440,551440],[5,"А2",58000,58000],[5,"А3",7241,7241],[5,"А4",120000,91900],[5,"D1",316667,316667],[5,"F1",-16141,-11798],[5,"T1",-23220,-54523],[6,"Р1",3900000,3872203],[6,"Р2",1428000,1462000],[6,"Р3",362000,359180],[6,"Р4",767920,613544],[6,"Р5",1333745,1560912],[6,"С1",1901920,2045803],[6,"С2",2301589,2291702],[6,"С3",228798,226612],[6,"С4",887203,884332],[6,"С5",152736,152924],[6,"С6",340000,340000],[6,"С7",6466,6492],[6,"К1",258020,262360],[6,"К2",151646,171534],[6,"К3",48480,48630],[6,"К4",32321,32494],[6,"К5",144000,180000],[6,"К6",550832,551273],[6,"А1",551440,551440],[6,"А2",58000,58000],[6,"А3",7247,7247],[6,"А4",120000,120000],[6,"D1",316667,316667],[6,"F1",5873,5822],[6,"T1",-48883,-69389],[7,"Р1",3900000,3937490],[7,"Р2",1428000,1428000],[7,"Р3",362000,371007],[7,"Р4",767920,613544],[7,"Р5",1298179,1395496],[7,"С1",1905751,2011087],[7,"С2",2292085,2245279],[7,"С3",228466,224990],[7,"С4",861100,853106],[7,"С5",154154,154389],[7,"С6",340000,340000],[7,"С7",6810,6859],[7,"К1",258020,251805],[7,"К2",205184,202471],[7,"К3",48480,46960],[7,"К4",32321,32072],[7,"К5",144000,144000],[7,"К6",550832,550200],[7,"А1",551440,551440],[7,"А2",58000,58000],[7,"А3",7253,7253],[7,"А4",120000,120000],[7,"D1",383333,383333],[7,"F1",1474,5867],[7,"T1",-70669,-79843],[8,"Р1",3900000,3953536],[8,"Р2",1666000,1768000],[8,"Р3",362000,371717],[8,"Р4",844712,855004],[8,"Р5",1594028,1532079],[8,"С1",2154057,2366300],[8,"С2",2439812,2427005],[8,"С3",235791,236190],[8,"С4",833096,829826],[8,"С5",156748,156903],[8,"С6",340000,340000],[8,"С7",7455,7479],[8,"К1",302737,294130],[8,"К2",221526,212009],[8,"К3",56370,54920],[8,"К4",34109,33765],[8,"К5",144000,144000],[8,"К6",555378,554503],[8,"А1",551440,551440],[8,"А2",58000,58000],[8,"А3",7259,7259],[8,"А4",120000,92200],[8,"D1",383333,383333],[8,"F1",-11899,5913],[8,"T1",-40045,-49471],[9,"Р1",5200000,5146796],[9,"Р2",2142000,2176000],[9,"Р3",362000,375145],[9,"Р4",998296,1147922],[9,"Р5",2203509,2280240],[9,"С1",2783723,3115876],[9,"С2",3207539,3311548],[9,"С3",264733,270227],[9,"С4",868157,872267],[9,"С5",158060,158440],[9,"С6",340000,340000],[9,"С7",7834,7938],[9,"К1",404781,410669],[9,"К2",276700,290977],[9,"К3",75190,76860],[9,"К4",38191,38427],[9,"К5",192000,228000],[9,"К6",565753,566351],[9,"А1",551440,551440],[9,"А2",58000,58000],[9,"А3",7264,7264],[9,"А4",120000,120000],[9,"D1",383333,383333],[9,"F1",1447,19395],[9,"T1",108299,53836],[10,"Р1",6500000,6601292],[10,"Р2",2618000,2618000],[10,"Р3",362000,383699],[10,"Р4",1612632,1634799],[10,"Р5",2830773,3044407],[10,"С1",3625531,3966487],[10,"С2",4208788,4268511],[10,"С3",306555,308278],[10,"С4",822021,812489],[10,"С5",165211,166109],[10,"С6",340000,340000],[10,"С7",9648,9868],[10,"К1",560757,580965],[10,"К2",465437,427550],[10,"К3",102750,105410],[10,"К4",44430,45239],[10,"К5",240000,240000],[10,"К6",581610,583665],[10,"А1",551440,551440],[10,"А2",58000,58000],[10,"А3",7270,7270],[10,"А4",120000,120000],[10,"D1",383333,383333],[10,"F1",14945,-29908],[10,"T1",236822,240748],[11,"Р1",7800000,9060137],[11,"Р2",3332000,3502000],[11,"Р3",362000,224367],[11,"Р4",2303760,2485844],[11,"Р5",4305169,4163899],[11,"С1",4834559,5543066],[11,"С2",5510748,6035229],[11,"С3",360278,439462],[11,"С4",838010,832869],[11,"С5",265775,265033],[11,"С6",340000,340000],[11,"С7",11102,23183],[11,"К1",809561,819059],[11,"К2",670248,649972],[11,"К3",146180,149970],[11,"К4",54382,54762],[11,"К5",288000,336000],[11,"К6",606905,607871],[11,"А1",551440,551440],[11,"А2",58000,58000],[11,"А3",7276,7276],[11,"А4",120000,76000],[11,"D1",383333,383333],[11,"F1",-21041,-3059],[11,"T1",408271,408020],[12,"Р1",9100000,14214095],[12,"Р2",3808000,3808000],[12,"Р3",362000,357711],[12,"Р4",2534136,2909387],[12,"Р5",4980934,5219897],[12,"С1",5537476,6984808],[12,"С2",6348475,8452300],[12,"С3",392511,460174],[12,"С4",881943,890291],[12,"С5",266975,272860],[12,"С6",340000,340000],[12,"С7",11429,13416],[12,"К1",959717,1028934],[12,"К2",736439,727932],[12,"К3",172980,184380],[12,"К4",60389,63157],[12,"К5",336000,564000],[12,"К6",622171,629208],[12,"А1",551440,551440],[12,"А2",58000,58000],[12,"А3",7282,7282],[12,"А4",120000,170000],[12,"D1",383333,383333],[12,"F1",-7611,-3081],[12,"T1",541101,851518]],"ca":{"Н1":["Оплата систем B2B","Надходження"],"Н2":["Оплата модулів інтеграторами","Надходження"],"Н3":["Оплата металовиробів і послуг П1","Надходження"],"Н4":["Онлайн: виплати еквайрингу (власний сайт)","Надходження"],"Н5":["Онлайн: виплати маркетплейсу","Надходження"],"В1":["Комірки (імпорт)","Виробництво"],"В2":["BMS, інвертори, комплектуючі","Виробництво"],"В3":["Сталь і порошкова фарба","Виробництво"],"В4":["Митниця, брокер, доставка закупівель","Виробництво"],"В5":["Зарплата (виплата на картки)","Персонал і податки"],"В6":["ПДФО, військовий збір, ЄСВ","Персонал і податки"],"В7":["ПДВ","Персонал і податки"],"В9":["Реклама онлайн","Продажі й онлайн"],"В10":["Доставка клієнтам","Продажі й онлайн"],"В11":["Повернення коштів покупцям","Продажі й онлайн"],"В12":["Монтаж B2B (підрядники-ФОП)","Продажі й онлайн"],"В13":["Оренда цеху","Загальні витрати"],"В14":["Енергія і паливо","Загальні витрати"],"В15":["IT, зв'язок, програми","Загальні витрати"],"В16":["Банківські комісії","Загальні витрати"],"В17":["Інші витрати","Загальні витрати"],"Т2":["Купівля валюти","Технічні операції"],"Н6":["Інші надходження","Надходження"],"В8":["Податок на прибуток","Персонал і податки"],"Ф1":["Дивіденди власнику","Власник"],"І1":["Обладнання","Інвестиції"]},"c":[[1,"Н1",9360000,10922431],[1,"Н2",3753600,3753600],[1,"Н3",401484,401484],[1,"Н4",4129362,4110501],[1,"Н5",4780523,4759605],[1,"В1",-4268990,-4546366],[1,"В2",-7188636,-7252848],[1,"В3",-496328,-472781],[1,"В4",-1220485,-1178010],[1,"В5",-1305139,-1304678],[1,"В6",-758600,-758600],[1,"В7",-1022957,-1007355],[1,"В9",-1338832,-1317275],[1,"В10",-222555,-218397],[1,"В11",-143558,-145798],[1,"В12",-336000,-336000],[1,"В13",-408000,-408000],[1,"В14",-386319,-385654],[1,"В15",-69600,-69600],[1,"В16",-7217,-7217],[1,"В17",-223953,-273091],[1,"Т2",-17163,-18203],[2,"Н1",7020000,6256262],[2,"Н2",4569600,4243200],[2,"Н3",585600,411636],[2,"Н4",3445334,3762438],[2,"Н5",2899680,2854104],[2,"Н6",0,27800],[2,"В1",-2623653,-2993488],[2,"В2",-7430496,-7239696],[2,"В3",-333101,-389418],[2,"В4",-878818,-934517],[2,"В5",-1311771,-1311603],[2,"В6",-768959,-768286],[2,"В8",-1027013,-1036251],[2,"В9",-1151661,-882089],[2,"В10",-213009,-214017],[2,"В11",-116400,-96100],[2,"В12",-336000,-336000],[2,"В13",-408000,-408000],[2,"В14",-380846,-382717],[2,"В15",-69600,-69600],[2,"В16",-7223,-7223],[2,"В17",-216466,-217445],[2,"Т2",-10442,-12009],[3,"Н1",7800000,8603229],[3,"Н2",4243200,4406400],[3,"Н3",434400,281923],[3,"Н4",2756649,2692107],[3,"Н5",6151038,6137424],[3,"В1",-2323776,-2258256],[3,"В2",-5159964,-6514368],[3,"В3",-244290,-196113],[3,"В4",-548425,-622512],[3,"В5",-1295526,-1296620],[3,"В6",-763110,-763875],[3,"В7",-3020931,-3149172],[3,"В9",-672908,-981377],[3,"В10",-143739,-145896],[3,"В11",-208550,-115900],[3,"В12",-192000,-324000],[3,"В13",-408000,-408000],[3,"В14",-305032,-304916],[3,"В15",-69600,-69600],[3,"В16",-7229,-7229],[3,"В17",-197316,-197894],[3,"Т2",-9260,-9085],[4,"Н1",6240000,4687760],[4,"Н2",3998400,2937600],[4,"Н3",434400,693561],[4,"Н4",1971758,1777125],[4,"Н5",2445563,2754488],[4,"В1",-1793465,-1929400],[4,"В2",-4415820,-3180792],[4,"В3",-244341,-305591],[4,"В4",-488203,-474916],[4,"В5",-1276163,-1276246],[4,"В6",-748149,-748600],[4,"В7",-1250090,-1252411],[4,"В9",-485737,-467945],[4,"В10",-98496,-96222],[4,"В11",-64019,-102899],[4,"В12",-240000,-144000],[4,"В13",-408000,-408000],[4,"В14",-186596,-186153],[4,"В15",-69600,-69600],[4,"В16",-7235,-7235],[4,"В17",-189829,-189118],[4,"Ф1",-8000000,-8000000],[4,"Т2",-7191,-7718],[5,"Н1",4680000,5424681],[5,"Н2",1142400,1672800],[5,"Н3",434400,122560],[5,"Н4",989688,1010616],[5,"Н5",994442,958010],[5,"Н6",0,28100],[5,"В1",-2095352,-2275834],[5,"В2",-3135601,-4166337],[5,"В3",-281432,-217490],[5,"В4",-381714,-408897],[5,"В5",-1267539,-1266839],[5,"В6",-742300,-741744],[5,"В7",-905354,-866287],[5,"В8",-1263627,-1370347],[5,"В9",-363284,-357276],[5,"В10",-73290,-71292],[5,"В12",-144000,-192000],[5,"В13",-408000,-408000],[5,"В14",-185611,-185236],[5,"В15",-69600,-69600],[5,"В16",-7241,-7241],[5,"В17",-184931,-184691],[5,"Т2",-8452,-9156],[6,"Н1",3900000,3137839],[6,"Н2",2203200,2733600],[6,"Н3",283200,417275],[6,"Н4",1598362,1491653],[6,"Н5",2109246,2199691],[6,"В1",-1948779,-2081349],[6,"В2",-2971200,-2859792],[6,"В3",-246542,-258251],[6,"В4",-442324,-478431],[6,"В5",-1262462,-1262381],[6,"В6",-738473,-738286],[6,"В7",-538163,-518724],[6,"В9",-309624,-314832],[6,"В10",-60543,-60315],[6,"В11",-21340,-22000],[6,"В12",-96000,-84000],[6,"В13",-408000,-408000],[6,"В14",-183283,-183509],[6,"В15",-69600,-69600],[6,"В16",-7247,-7247],[6,"В17",-182785,-182993],[6,"І1",-2400000,-2400000],[6,"Т2",-7777,-8308],[7,"Н1",4680000,7016668],[7,"Н2",1550400,1387200],[7,"Н3",717600,733416],[7,"Н4",917294,926705],[7,"Н5",1199305,1492609],[7,"В1",-2395440,-2621676],[7,"В2",-3149327,-2630948],[7,"В3",-319334,-322784],[7,"В4",-412887,-439388],[7,"В5",-1260741,-1260748],[7,"В6",-736797,-736959],[7,"В7",-444345,-406832],[7,"В9",-309624,-302166],[7,"В10",-58176,-56853],[7,"В11",-42679,-92000],[7,"В12",-192000,-192000],[7,"В13",-408000,-408000],[7,"В14",-184985,-185267],[7,"В15",-69600,-69600],[7,"В16",-7253,-7253],[7,"В17",-182785,-182487],[7,"І1",-2400000,-2400000],[7,"Т2",-9582,-10469],[8,"Н1",4680000,3129348],[8,"Н2",2488800,1795200],[8,"Н3",302400,588870],[8,"Н4",1300217,1228970],[8,"Н5",1313691,1150116],[8,"Н6",0,27800],[8,"В1",-3549041,-3878563],[8,"В2",-3630168,-3609795],[8,"В3",-365651,-364966],[8,"В4",-502566,-547837],[8,"В5",-1261888,-1261428],[8,"В6",-736797,-736563],[8,"В8",-45431,0],[8,"В9",-363284,-352956],[8,"В10",-65277,-63516],[8,"В11",-58200,-38000],[8,"В12",-96000,-192000],[8,"В13",-408000,-408000],[8,"В14",-188097,-188284],[8,"В15",-69600,-69600],[8,"В16",-7259,-7259],[8,"В17",-184931,-184518],[8,"Т2",-14250,-15496],[9,"Н1",8580000,8641321],[9,"Н2",1672800,2856000],[9,"Н3",434400,0],[9,"Н4",1869838,2040897],[9,"Н5",1678170,698720],[9,"В1",-3665400,-4040880],[9,"В2",-3536004,-4059120],[9,"В3",-366446,-376170],[9,"В4",-734176,-800115],[9,"В5",-1266229,-1266049],[9,"В6",-738473,-738151],[9,"В9",-485737,-492803],[9,"В10",-84582,-85650],[9,"В11",-113490,-38000],[9,"В12",-240000,-228000],[9,"В13",-408000,-408000],[9,"В14",-189672,-190128],[9,"В15",-69600,-69600],[9,"В16",-7264,-7264],[9,"В17",-189829,-190112],[9,"Ф1",-2500000,-3500000],[9,"Т2",-14662,-16092],[10,"Н1",8580000,9367416],[10,"Н2",2937600,3100800],[10,"Н3",132000,601374],[10,"Н4",1729811,2279122],[10,"Н5",2349106,1110559],[10,"В1",-5038901,-5891431],[10,"В2",-4286592,-5269524],[10,"В3",-537970,-554695],[10,"В4",-757528,-832685],[10,"В5",-1274161,-1274907],[10,"В6",-742300,-742521],[10,"В7",-186795,-55657],[10,"В9",-672908,-697158],[10,"В10",-115032,-117927],[10,"В11",-116400,-96900],[10,"В12",-240000,-192000],[10,"В13",-408000,-408000],[10,"В14",-198254,-199330],[10,"В15",-69600,-69600],[10,"В16",-7270,-7270],[10,"В17",-197316,-198286],[10,"Т2",-20102,-23691],[11,"Н1",8580000,11679401],[11,"Н2",2815200,3631200],[11,"Н3",736800,374039],[11,"Н4",2936679,3246490],[11,"Н5",4002529,5610303],[11,"Н6",0,44000],[11,"В1",-6057880,-7562216],[11,"В2",-7341852,-7295950],[11,"В3",-332335,-874154],[11,"В4",-1033281,-1204113],[11,"В5",-1286552,-1287574],[11,"В6",-748149,-748907],[11,"В7",-592735,-544413],[11,"В9",-971474,-982871],[11,"В10",-162387,-166596],[11,"В11",-79540,-97999],[11,"В12",-240000,-336000],[11,"В13",-408000,-408000],[11,"В14",-318930,-318040],[11,"В15",-69600,-69600],[11,"В16",-7276,-7276],[11,"В17",-209259,-209715],[11,"Т2",-24322,-30267],[12,"Н1",5460000,14015241],[12,"Н2",4732800,3304800],[12,"Н3",283200,482493],[12,"Н4",3686329,4542042],[12,"Н5",4938930,4680142],[12,"В1",-5687418,-6008409],[12,"В2",-8151669,-9058548],[12,"В3",-748820,-489197],[12,"В4",-1237848,-1539448],[12,"В5",-1299985,-1302128],[12,"В6",-757479,-757836],[12,"В7",-827265,-722760],[12,"В9",-1151661,-1234721],[12,"В10",-199536,-210933],[12,"В11",-327859,-266000],[12,"В12",-288000,-564000],[12,"В13",-408000,-408000],[12,"В14",-320370,-327432],[12,"В15",-69600,-69600],[12,"В16",-7282,-7282],[12,"В17",-216466,-269789],[12,"Т2",-22786,-24052]],"bal":[[0,14497010,14497010],[1,17507647,18765816],[2,18744402,19042042],[3,24560031,23819067],[4,19677218,17829050],[5,16400819,14268504],[6,14600684,12313032],[7,11081728,11548801],[8,9620397,7559906],[9,9246039,5287406],[10,10105427,5168694],[11,9293064,7643761],[12,6672277,11435479]],"q":[[1,145,102,39,0,4,3],[2,132,91,38,0,3,3],[3,141,98,39,0,4,3],[4,113,79,31,0,3,3],[5,102,71,27,0,4,3],[6,102,72,26,0,4,3],[7,102,73,26,0,3,3],[8,98,71,24,0,3,3],[9,117,83,30,0,4,3],[10,129,93,32,0,4,3],[11,150,105,41,0,4,3],[12,155,105,46,0,4,3]]};
+const MS = ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+const MF = ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
+const SECT = ['Доходи','Собівартість','Комерційні витрати','Адміністративні витрати','Амортизація, курсові, податок'];
+const GRP = ['Надходження','Виробництво','Персонал і податки','Продажі й онлайн','Загальні витрати','Інвестиції','Власник','Технічні операції'];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1 = (v) => (v / 1e6).toLocaleString('uk-UA', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const fk = (v) => Math.round(v / 1e3).toLocaleString('uk-UA');
+const sg = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v));
+let st = { m: 0, a: 'Р1' };
+try { const s = JSON.parse(localStorage.getItem('neu-dash') || '{}'); if (s.m >= 0 && s.m <= 12) st.m = s.m; if (D.pa[s.a]) st.a = s.a; } catch (e) {}
+const save = () => { try { localStorage.setItem('neu-dash', JSON.stringify(st)); } catch (e) {} };
+const tip = document.getElementById('tip');
+const showTip = (e, h) => { tip.innerHTML = h; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY - 36) + 'px'; };
+const hideTip = () => { tip.style.opacity = 0; };
+
+// період
+const per = document.getElementById('per');
+per.innerHTML = ['Рік 2026', ...MS].map((t, i) => `<button type="button" data-m="${i}">${t}</button>`).join('');
+per.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.m = +b.dataset.m; save(); render(); });
+
+// бюджет
+const pRows = (m) => D.p.filter((r) => m === 0 || r[0] === m);
+const isRev = (c) => D.pa[c][1] === 'Доходи';
+const isOp = (c) => ['Собівартість','Комерційні витрати','Адміністративні витрати'].includes(D.pa[c][1]);
+function totals(m, k) {
+  let rev = 0, exp = 0, op = 0;
+  for (const r of pRows(m)) { const v = r[k]; if (isRev(r[1])) rev += v; else { exp += v; if (isOp(r[1])) op += v; } }
+  return { rev, exp, ebitda: rev - op, np: rev - exp };
+}
+function kpis(el, items) {
+  el.innerHTML = items.map(([l, f, p, good]) => {
+    const d = f - p, cls = d === 0 ? '' : ((d > 0) === good ? 'up' : 'dn');
+    const pct = p ? ` (${sg((f / p - 1) * 100, (x) => x.toFixed(1).replace('.', ','))}%)` : '';
+    return `<div class="kc"><p class="l">${l}, млн грн</p><p class="v num">${f1(f)}</p><p class="s num">план ${f1(p)} · <span class="${cls}">${sg(d, f1)}${Math.abs(p) > 1e6 ? pct : ''}</span></p></div>`;
+  }).join('');
+}
+
+function bars(svg, data, opts) {
+  // data: [{x, plan, fact, label}]; opts.sel, opts.onClick, opts.unit
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 240, pl = 44, pb = 22, pt = 8;
+  const vals = data.flatMap((d) => [d.plan, d.fact, 0]);
+  const mx = Math.max(...vals), mn = Math.min(...vals);
+  const y = (v) => pt + (mx - v) / ((mx - mn) || 1) * (H - pt - pb);
+  const bw = (W - pl) / data.length;
+  const step = niceStep((mx - mn) / 4);
+  let g = '';
+  for (let i = Math.ceil(mn / step); i * step <= mx + 1e-9; i++) { const t = i * step || 0; g += `<line x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/> <text x="${pl - 6}" y="${y(t) + 4}" text-anchor="end">${opts.fmt(t)}</text>`; }
+  g += `<line x1="${pl}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)"/>`;
+  data.forEach((d, i) => {
+    const x = pl + i * bw, w = Math.max(3, bw * 0.34), sel = opts.sel === i + 1;
+    const yp = y(Math.max(d.plan, 0)), hp = Math.abs(y(d.plan) - y(0));
+    const yf = y(Math.max(d.fact, 0)), hf = Math.abs(y(d.fact) - y(0));
+    g += `<g class="bx" data-i="${i}" style="cursor:${opts.onClick ? 'pointer' : 'default'}"><rect x="${x}" y="${pt}" width="${bw}" height="${H - pt - pb}" fill="${sel ? 'var(--yt)' : 'transparent'}"/>`
+      + `<rect x="${x + bw / 2 - w - 1}" y="${yp}" width="${w}" height="${Math.max(hp, 1)}" rx="2" fill="var(--plan)"/>`
+      + `<rect x="${x + bw / 2 + 1}" y="${yf}" width="${w}" height="${Math.max(hf, 1)}" rx="2" fill="var(--blue)"/>`
+      + `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${d.label}</text></g>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+  svg.querySelectorAll('.bx').forEach((el) => {
+    const d = data[+el.dataset.i];
+    el.addEventListener('mousemove', (e) => showTip(e, `${esc(d.full)} · факт ${opts.fmt(d.fact)} · план ${opts.fmt(d.plan)} ${opts.unit}`));
+    el.addEventListener('mouseleave', hideTip);
+    if (opts.onClick) el.addEventListener('click', () => opts.onClick(+el.dataset.i + 1));
+  });
+}
+function line(svg, data, opts) {
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 240, pl = 44, pb = 22, pt = 10;
+  const vals = data.flatMap((d) => [d.plan, d.fact]);
+  const mx = Math.max(...vals) * 1.05, mn = Math.min(0, Math.min(...vals));
+  const y = (v) => pt + (mx - v) / (mx - mn) * (H - pt - pb);
+  const x = (i) => pl + 10 + i * (W - pl - 20) / (data.length - 1);
+  const step = niceStep((mx - mn) / 4);
+  let g = '';
+  for (let i = Math.ceil(mn / step); i * step <= mx; i++) { const t = i * step || 0; g += `<line x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${pl - 6}" y="${y(t) + 4}" text-anchor="end">${opts.fmt(t)}</text>`; }
+  const path = (k) => data.map((d, i) => `${i ? 'L' : 'M'}${x(i)},${y(d[k])}`).join('');
+  g += `<path d="${path('plan')}" fill="none" stroke="var(--plan)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path('fact')}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;
+  data.forEach((d, i) => { g += `<circle cx="${x(i)}" cy="${y(d.fact)}" r="${opts.sel === i ? 6 : 4}" fill="${opts.sel === i ? 'var(--y)' : 'var(--blue)'}" stroke="var(--card)" stroke-width="2"/><text x="${x(i)}" y="${H - 6}" text-anchor="middle">${d.label}</text><rect class="hx" data-i="${i}" x="${x(i) - 14}" y="${pt}" width="28" height="${H - pt - pb}" fill="transparent"/>`; });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+  svg.querySelectorAll('.hx').forEach((el) => {
+    const d = data[+el.dataset.i];
+    el.addEventListener('mousemove', (e) => showTip(e, `${esc(d.full)} · факт ${opts.fmt(d.fact)} · план ${opts.fmt(d.plan)} ${opts.unit}`));
+    el.addEventListener('mouseleave', hideTip);
+  });
+}
+function niceStep(r) { const p = 10 ** Math.floor(Math.log10(r || 1)); const n = r / p; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p; }
+
+function renderBudget() {
+  const m = st.m, P = totals(m, 2), F = totals(m, 3);
+  kpis(document.getElementById('b-kpi'), [['Доходи', F.rev, P.rev, true], ['Витрати', F.exp, P.exp, false], ['EBITDA', F.ebitda, P.ebitda, true], ['Чистий прибуток', F.np, P.np, true]]);
+  const mon = MS.map((l, i) => { const p = totals(i + 1, 2), f = totals(i + 1, 3); return { label: l, full: MF[i], plan: p.np / 1e6, fact: f.np / 1e6 }; });
+  bars(document.getElementById('b-ch'), mon, { sel: m, unit: 'млн грн', fmt: (v) => v.toLocaleString('uk-UA', {maximumFractionDigits: 1}), onClick: (i) => { st.m = st.m === i ? 0 : i; save(); render(); } });
+  const by = new Map();
+  for (const r of pRows(m)) { const o = by.get(r[1]) || { c: r[1], p: 0, f: 0 }; o.p += r[2]; o.f += r[3]; by.set(r[1], o); }
+  const rows = [...by.values()].filter((o) => o.p || o.f);
+  let h = '';
+  for (const s of SECT) {
+    const rs = rows.filter((o) => D.pa[o.c][1] === s).sort((a, b) => a.c.localeCompare(b.c, 'uk', { numeric: true }));
+    if (!rs.length) continue;
+    const sp = rs.reduce((a, o) => a + o.p, 0), sf = rs.reduce((a, o) => a + o.f, 0);
+    h += `<tr class="sec"><td>${esc(s)}</td><td>${fk(sp)}</td><td>${fk(sf)}</td><td class="hide-s">${sg(sf - sp, fk)}</td><td>${sp ? (sf / sp * 100).toFixed(1).replace('.', ',') + '%' : '–'}</td></tr>`;
+    for (const o of rs) {
+      const pct = o.p ? o.f / o.p * 100 : 0, rev = s === 'Доходи', bad = rev ? pct < 95 : pct > 105;
+      h += `<tr class="ar${o.c === st.a ? ' sel' : ''}" data-c="${esc(o.c)}" tabindex="0"><td>${esc(D.pa[o.c][0])}</td><td>${fk(o.p)}</td><td>${fk(o.f)}</td><td class="hide-s">${sg(o.f - o.p, fk)}</td><td><span class="ex">${o.p ? pct.toFixed(1).replace('.', ',') + '%' : '–'}<i class="${bad ? 'o' : ''}" style="width:${Math.min(40, Math.abs(pct) / 120 * 40)}px"></i></span></td></tr>`;
+    }
+  }
+  const tb = document.getElementById('b-tb'); tb.innerHTML = h;
+  document.getElementById('b-tb-t').textContent = `Статті бюджету за ${m ? MF[m - 1] : '2026 рік'}, тис. грн`;
+  const art = D.p.filter((r) => r[1] === st.a);
+  const am = MS.map((l, i) => { const r = art.find((x) => x[0] === i + 1); return { label: l, full: MF[i], plan: r ? r[2] / 1e3 : 0, fact: r ? r[3] / 1e3 : 0 }; });
+  document.getElementById('b-a-t').textContent = `${D.pa[st.a][0]}, тис. грн`;
+  bars(document.getElementById('b-a'), am, { sel: m, unit: 'тис. грн', fmt: (v) => Math.round(v).toLocaleString('uk-UA') });
+}
+document.getElementById('b-tb').addEventListener('click', (e) => { const tr = e.target.closest('tr.ar'); if (!tr) return; st.a = tr.dataset.c; save(); renderBudget(); });
+document.getElementById('b-tb').addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const tr = e.target.closest('tr.ar'); if (!tr) return; e.preventDefault(); st.a = tr.dataset.c; save(); renderBudget(); });
+
+function renderCash() {
+  const m = st.m, rows = D.c.filter((r) => m === 0 || r[0] === m);
+    const sum = (k, f) => rows.filter((r) => f(r[k])).reduce((a, r) => a + r[k], 0);
+  const inP = sum(2, (v) => v > 0), inF = sum(3, (v) => v > 0), outP = -sum(2, (v) => v < 0), outF = -sum(3, (v) => v < 0);
+  const bi = m || 12, bal = D.bal.find((r) => r[0] === bi);
+  kpis(document.getElementById('c-kpi'), [['Надходження', inF, inP, true], ['Виплати', outF, outP, false], ['Чистий рух', inF - outF, inP - outP, true], [`Залишок на кінець ${m ? MF[m - 1] : 'року'}`, bal[2], bal[1], true]]);
+  const bd = D.bal.map((r) => ({ label: r[0] ? MS[r[0] - 1] : 'Поч.', full: r[0] ? MF[r[0] - 1] : 'на 01.01', plan: r[1] / 1e6, fact: r[2] / 1e6 }));
+  line(document.getElementById('c-ch'), bd, { sel: m || -1, unit: 'млн грн', fmt: (v) => v.toLocaleString('uk-UA', {maximumFractionDigits: 1}) });
+  const by = new Map();
+  for (const r of rows) { const o = by.get(r[1]) || { c: r[1], p: 0, f: 0 }; o.p += r[2]; o.f += r[3]; by.set(r[1], o); }
+  let h = '';
+  for (const gname of GRP) {
+    const rs = [...by.values()].filter((o) => D.ca[o.c][1] === gname && (o.p || o.f));
+    if (!rs.length) continue;
+    const sp = rs.reduce((a, o) => a + o.p, 0), sf = rs.reduce((a, o) => a + o.f, 0);
+    h += `<tr class="sec"><td>${esc(gname)}</td><td>${fk(sp)}</td><td>${fk(sf)}</td><td>${sg(sf - sp, fk)}</td></tr>`;
+    for (const o of rs.sort((a, b) => a.c.localeCompare(b.c, 'uk', { numeric: true }))) h += `<tr><td>${esc(D.ca[o.c][0])}</td><td>${fk(o.p)}</td><td>${fk(o.f)}</td><td>${sg(o.f - o.p, fk)}</td></tr>`;
+  }
+  document.getElementById('c-tb').innerHTML = h;
+}
+
+function renderQ() {
+  const m = st.m, rs = D.q.filter((r) => m === 0 || r[0] === m);
+  const s = (i) => rs.reduce((a, r) => a + r[i], 0);
+  const ops = s(1), rules = s(2) + s(3) + s(4), qn = s(5);
+  document.getElementById('q-kpi').innerHTML = [
+    ['Операцій у виписках', ops.toLocaleString('uk-UA'), m ? MF[m - 1] : 'за рік'],
+    ['Рознесено правилами', (rules / ops * 100).toFixed(1).replace('.', ',') + '%', `${rules.toLocaleString('uk-UA')} операцій`],
+    ['Запропонував ШІ', String(qn), 'економіст підтвердив або виправив'],
+    ['Звірка з банком', `${rs.every((r) => r[6] === 3) ? '3 з 3' : '—'}`, 'рахунки сходяться щомісяця'],
+  ].map(([l, v, sub]) => `<div class="kc"><p class="l">${l}</p><p class="v num">${v}</p><p class="s">${sub}</p></div>`).join('');
+  document.getElementById('q-tb').innerHTML = D.q.map((r) => `<tr${r[0] === m ? ' class="ar sel"' : ''}><td>${MF[r[0] - 1]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[5]}</td><td>${((r[2] + r[3] + r[4]) / r[1] * 100).toFixed(1).replace('.', ',')}%</td><td>${r[6]} з 3</td></tr>`).join('');
+}
+
+const VIEWS = ['budget', 'cash', 'pidkapotom'];
+function render() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'budget';
+  VIEWS.forEach((x) => document.getElementById('v-' + x).classList.toggle('on', x === v));
+  document.querySelectorAll('nav.tabs a').forEach((a) => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  per.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.m === st.m));
+  if (v === 'budget') renderBudget(); else if (v === 'cash') renderCash(); else renderQ();
+}
+addEventListener('hashchange', render);
+let lastW = 0;
+const ro = new ResizeObserver((en) => { const w = Math.round(en[0].contentRect.width); if (w !== lastW) { lastW = w; render(); } }); ro.observe(document.querySelector('main'));
+render();
+}
+</script>
+</body>
+</html>

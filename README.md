@@ -13,7 +13,10 @@
 | `photo.jpg` | Фото в першому екрані (640×800, ч/б) |
 | `og-image.png` | Обкладинка 1200×630 для прев'ю посилання в Telegram, LinkedIn і Viber |
 | `og-image-en.png` | Те саме англійською |
-| `portfolio.html`, `publications.html` | Сторінки «Портфоліо» і «Публікації» (поки заготовки) |
+| `portfolio.html` | Переадресація на `yak-tse-pratsyuye/` |
+| `publications.html` | «Публікації» (поки заготовка) |
+| `yak-tse-pratsyuye/` | «Як це працює» (Портфоліо): картки кейсів, зараз Ц1. Нова картка — скопіювати `<article class="pcard">` |
+| `demo/neu/` | Демо до Ц1 (дашборд, презентація, скрипти) — як є, не переробляти |
 | `en/` | Англійська версія: `index.html`, `portfolio.html`, `publications.html` |
 
 ## Як оновити текст

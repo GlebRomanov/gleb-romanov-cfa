@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEU · Бюджет без ІТ-проєкту</title>
+<meta name="claude:search" content="Інтерактивна презентація: як бюджет малої виробничої компанії переходить від ручного Excel до автоматичного рознесення виписок, Google-таблиці і дашборду. Клік або стрілки додають на слайд наступний крок. Синьо-жовтий стиль вигаданої компанії NEU, лист Excel, схема процесу, заставка дашборда з план-фактом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--blue:#0057B8;--yellow:#FFD500;--ink:#0B2545;--muted:#4A5B73;--bg:#F7FAFD;--tint:#EAF2FB;--ytint:#FFF3B0;--line:#D5E1EE;--good:#1E7F4F;--bad:#B3261E;--xl:#217346}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0B1626;color:var(--ink);font:16px/1.5 Manrope,"Segoe UI",Arial,sans-serif;overflow:hidden}
+.stage{position:absolute;inset:0;display:grid;place-items:center}
+.deck{width:min(100vw,177.78vh);height:min(56.25vw,100vh);position:relative;background:var(--bg);overflow:hidden;font-size:calc(min(100vw,177.78vh)/96);cursor:pointer;user-select:none}
+.scene{position:absolute;inset:0;padding:3.2em 4em;display:flex;flex-direction:column;gap:1.4em;opacity:0;visibility:hidden;transition:opacity .45s}
+.scene.on{opacity:1;visibility:visible}
+.k{opacity:0;transform:translateY(.8em);transition:opacity .45s,transform .45s}
+.k.in{opacity:1;transform:none}
+.eyebrow{font-size:1.05em;font-weight:800;color:var(--blue);margin:0;letter-spacing:.04em}
+h1{font-size:4.4em;line-height:1.04;margin:0;font-weight:800}
+h2{font-size:2.9em;line-height:1.06;margin:0;font-weight:800}
+.lead{font-size:1.5em;color:var(--muted);margin:0;max-width:34em}
+.nav{position:absolute;left:0;right:0;bottom:0;height:.45em;background:rgba(11,37,69,.08)}
+.nav i{display:block;height:100%;background:var(--yellow);width:0;transition:width .3s}
+.hint{position:absolute;right:1.6em;bottom:1.1em;font-size:.9em;color:var(--muted);display:flex;gap:.6em;align-items:center}
+.hint button{font:inherit;font-size:1em;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:.5em;width:2.4em;height:2.4em;cursor:pointer}
+.hint button:focus-visible{outline:3px solid var(--blue)}
+.mark{position:absolute;left:4em;bottom:1.2em;font-size:.85em;color:#8A9BB2;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="deck" id="deck" role="region" aria-label="Презентація. Клік, пробіл або стрілка вправо — наступний крок">
+
+<!-- 0 · обкладинка -->
+<style>
+.cover{background:var(--ink);color:#fff;justify-content:center}
+.cover h1{color:#fff;max-width:13em}
+.cover .lead{color:#BFD0E6}
+.cover .bar{width:5em;height:.5em;border-radius:.25em;background:var(--yellow)}
+.logo{width:5.5em;height:5.5em}
+</style>
+<section class="scene cover" data-steps="0">
+<svg class="logo" viewBox="0 0 120 120" aria-label="Знак NEU"><rect width="120" height="120" rx="22" fill="#0057B8"/><rect x="18" y="72" width="16" height="30" rx="4" fill="#fff" opacity=".55"/><rect x="41" y="56" width="16" height="46" rx="4" fill="#fff" opacity=".75"/><rect x="64" y="38" width="16" height="64" rx="4" fill="#fff"/><rect x="87" y="16" width="16" height="86" rx="4" fill="#FFD500"/></svg>
+<h1>Бюджет, який працює. Без ІТ-проєкту</h1>
+<div class="bar"></div>
+<p class="lead">Для власника і директора малого й середнього бізнесу. Як було, як працює і що ви бачите в результаті.</p>
+<p class="mark" style="color:#8A9BB2">NEU — вигадана компанія, синтетичні дані · Незламна енергія для Незламних</p>
+</section>
+
+<!-- 1 · як було: Excel -->
+<style>
+.was{background:#E9EDF2}
+.was .top{display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+.xl{position:relative;flex:1;background:#fff;border-radius:.6em;box-shadow:0 1.2em 3em rgba(11,37,69,.25);overflow:hidden;display:flex;flex-direction:column;font-family:Calibri,"Segoe UI",Arial,sans-serif;transform:rotate(-1.2deg);margin:0 1em}
+.xl .tb{background:var(--xl);color:#fff;font-size:.95em;padding:.45em 1em;display:flex;gap:1.2em;align-items:center}
+.xl .tb b{font-weight:600}
+.xl .rib{background:#F3F3F3;border-bottom:1px solid #D4D4D4;font-size:.85em;color:#444;padding:.35em 1em;display:flex;gap:1.6em}
+.xl .fx{display:flex;align-items:center;gap:.6em;border-bottom:1px solid #D4D4D4;font-size:.9em;padding:.3em .6em}
+.xl .fx .nm{width:5em;border:1px solid #CFCFCF;padding:.1em .4em;color:#333}
+.xl .fx .f{flex:1;border:1px solid #CFCFCF;padding:.1em .5em;color:#333;white-space:nowrap;overflow:hidden}
+.grid{flex:1;display:grid;grid-template-columns:2.2em 6.5em 13em minmax(0,1fr) 7.5em 6em 7.5em;font-size:.86em;overflow:hidden}
+.grid div{border-right:1px solid #E1E1E1;border-bottom:1px solid #E1E1E1;padding:.18em .4em;white-space:nowrap;overflow:hidden;color:#222}
+.grid .h{background:#F3F3F3;color:#555;text-align:center;font-weight:600}
+.grid .n{text-align:right}
+.grid .y{background:#FFF2A8}.grid .r{background:#F8D4D1;color:#9C1C12}.grid .g{background:#DDEFD9}.grid .o{background:#FCE0C4}
+.grid .e{color:#C00000;font-weight:700}
+.tabs{display:flex;gap:.15em;background:#F3F3F3;border-top:1px solid #D4D4D4;font-size:.8em;padding:.2em .5em;overflow:hidden}
+.tabs span{padding:.2em .7em;background:#fff;border:1px solid #D4D4D4;white-space:nowrap;color:#333}
+.tabs span.act{border-bottom-color:#fff;color:var(--xl);font-weight:700}
+.call{position:absolute;background:var(--bad);color:#fff;font-weight:800;font-size:1.15em;padding:.45em .8em;border-radius:.5em;box-shadow:0 .5em 1.4em rgba(179,38,30,.35);white-space:nowrap}
+.call::after{content:"";position:absolute;width:1em;height:1em;background:inherit;transform:rotate(45deg)}
+.c1{left:52%;top:28%}.c1::after{left:-.4em;top:.7em}
+.c2{left:8%;bottom:12%}.c2::after{left:1.2em;bottom:-.4em}
+.c3{right:4%;top:9%}.c3::after{left:1.4em;bottom:-.4em}
+.stamp{position:absolute;right:3em;bottom:4.5em;border:.25em solid var(--bad);color:var(--bad);font-weight:800;font-size:1.7em;padding:.3em .8em;border-radius:.4em;transform:rotate(-8deg);background:rgba(255,255,255,.9)}
+.quotes{display:flex;gap:1.2em}
+.q{flex:1;background:#fff;border-radius:.8em;padding:1em 1.3em;border:1px solid var(--line)}
+.q p{margin:0}.q .who{font-size:.95em;font-weight:800;color:var(--blue)}.q .t{font-size:1.25em;font-weight:700}
+</style>
+<section class="scene was" data-steps="5">
+<div class="top">
+<div><p class="eyebrow">ЯК БУЛО</p><h2>Бюджет у файлі Excel</h2></div>
+</div>
+<div class="xl">
+<div class="tb"><b>Бюджет_2026_фінал_v8 (копія).xlsx</b><span>— Excel</span></div>
+<div class="rib"><span>Файл</span><span>Основне</span><span>Вставлення</span><span>Формули</span><span>Дані</span><span>Рецензування</span></div>
+<div class="fx"><span class="nm">G14</span><span>fx</span><span class="f">=SUMIFS('ДДС_новий'!F:F;'ДДС_новий'!E:E;"В1*";'Лист1 (2)'!B:B;$B$2)+#REF!</span></div>
+<div class="grid" id="xlgrid"></div>
+<div class="tabs"><span>Лист1</span><span>Лист1 (2)</span><span>виписка_ПБ</span><span>виписка_2</span><span>ДДС_новий</span><span>Бюджет_ост</span><span>Звіт_фінал_v7</span><span class="act">Звіт_фінал_v8</span><span>копія копії</span><span>НЕ ЧІПАТИ</span><span>Аркуш17</span><span>+</span></div>
+<p class="call c1 k" data-k="1">1 486 операцій — рознесення вручну</p>
+<p class="call c3 k" data-k="2">#REF! — формули ламаються</p>
+<p class="call c2 k" data-k="3">17 аркушів — і жоден не головний</p>
+<p class="stamp k" data-k="4">Звіт — на 15-те число</p>
+</div>
+<div class="quotes k" data-k="5">
+<div class="q"><p class="who">Власник</p><p class="t">«Що насправді відбувається з грошима?»</p></div>
+<div class="q"><p class="who">Директор</p><p class="t">«Знову два дні збираю звіт замість роботи»</p></div>
+</div>
+</section>
+
+<!-- 2 · процес -->
+<style>
+.proc .row{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1em;align-items:stretch}
+.st{background:#fff;border:1px solid var(--line);border-radius:.9em;padding:1em;display:flex;flex-direction:column;gap:.7em;position:relative}
+.st .no{width:1.9em;height:1.9em;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+.st h3{margin:0;font-size:1.35em;line-height:1.15}
+.st .d{margin:0;font-size:.95em;color:var(--muted)}
+.st.ai{background:var(--ytint);border-color:var(--yellow)}
+.st.out{background:var(--blue);border-color:var(--blue);color:#fff}.st.out .d{color:#E6F0FB}.st.out .no{background:var(--yellow);color:var(--ink)}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-.95em;top:42%;font-size:1.3em;font-weight:800;color:var(--blue)}
+.files{display:flex;gap:.4em}
+.file{flex:1;border:1px solid var(--line);border-radius:.4em;padding:.4em;font-size:.78em;background:var(--tint)}
+.file b{display:block;color:var(--blue)}
+.csv{font-family:Consolas,monospace;font-size:.68em;color:var(--muted);line-height:1.35;background:var(--bg);border-radius:.4em;padding:.4em;white-space:pre;overflow:hidden}
+.rule{font-size:.8em;background:var(--tint);border-radius:.4em;padding:.35em .5em}
+.rule b{color:var(--blue)}
+.pct{font-size:2.6em;font-weight:800;color:var(--blue);line-height:1;margin:0}
+.aic{background:#fff;border-radius:.5em;padding:.5em;font-size:.8em;border:1px solid #F0D96B}
+.aic p{margin:0}.aic .s{color:var(--muted)}
+.ok{font-weight:800;color:var(--good)}
+.mini{display:grid;grid-template-columns:3fr 1fr 1fr;font-size:.72em;border:1px solid var(--line);border-radius:.4em;overflow:hidden;background:#fff}
+.mini span{padding:.2em .35em;border-bottom:1px solid var(--line)}
+.mini .hd{background:var(--tint);font-weight:700}
+.mini .n{text-align:right}
+.badge{align-self:flex-start;font-size:.85em;font-weight:800;background:#DDEFD9;color:var(--good);padding:.25em .6em;border-radius:1em}
+.mkpi{display:grid;grid-template-columns:1fr 1fr;gap:.4em}
+.mkpi div{background:rgba(255,255,255,.14);border-radius:.4em;padding:.35em .45em;font-size:.75em}
+.mkpi b{display:block;font-size:1.5em}
+.tag2{margin:0;font-size:1.15em;color:var(--muted)}
+</style>
+<section class="scene proc" data-steps="6">
+<div><p class="eyebrow">ЯК ПРАЦЮЄ</p><h2>Виписки самі лягають у бюджет</h2></div>
+<div class="row">
+<div class="st k" data-k="1"><span class="no">1</span><h3>Виписки банку</h3><p class="d">Вивантаження з клієнт-банку в папку — як зараз</p>
+<div class="files"><div class="file"><b>R1</b>UAH</div><div class="file"><b>R2</b>UAH</div><div class="file"><b>R3</b>USD</div></div>
+<div class="csv">02.02;ТОВ «ЕкоВатт…»;652800,00
+02.02;ТОВ «Стелаж-Профі»;151200,00
+03.02;Швидка Доставка;-38400,00
+05.02;Зарплатний проєкт;-788773,26</div></div>
+<div class="st k" data-k="2"><span class="no">2</span><h3>Правила</h3><p class="d">Довідник статей: хто і що куди</p>
+<div class="rule">ЄДРПОУ 37665201 → <b>В10 Доставка</b></div>
+<div class="rule">«гарантійних» → <b>В17 Інші</b></div>
+<div class="rule">«купівля валюти» → <b>Т2</b></div>
+<p class="pct" id="pct">0%</p><p class="d">операцій — автоматично</p></div>
+<div class="st ai k" data-k="3"><span class="no">3</span><h3>ШІ + людина</h3><p class="d">Решта 3%: ШІ пропонує, економіст підтверджує</p>
+<div class="aic"><p><b>ФОП Ткачук Р.М.</b></p><p class="s">«Оплата згідно рахунку» · −36 000</p></div>
+<div class="aic"><p>ШІ: <b>В12 Монтаж B2B</b> · 68%</p><p class="s">сума = ставка монтажу</p></div>
+<p class="ok">✓ Економіст підтвердив</p></div>
+<div class="st k" data-k="4"><span class="no">4</span><h3>Google-таблиця</h3><p class="d">Бюджет, операції, звірка — в одному місці</p>
+<div class="mini"><span class="hd">Стаття</span><span class="hd n">План</span><span class="hd n">Факт</span><span>Комірки</span><span class="n">41,7</span><span class="n">45,5</span><span>Комплектуючі</span><span class="n">49,0</span><span class="n">52,2</span><span>Монтаж B2B</span><span class="n">2,7</span><span class="n">3,1</span><span>Реклама</span><span class="n">6,9</span><span class="n">7,0</span></div>
+<span class="badge">Звірка з банком: 3 з 3 ✓</span></div>
+<div class="st out k" data-k="5"><span class="no">5</span><h3>Дашборд</h3><p class="d">Власник і директор бачать одні цифри</p>
+<div class="mkpi"><div>Доходи<b>171,3</b></div><div>Витрати<b>158,8</b></div><div>EBITDA<b>19,4</b></div><div>Прибуток<b>12,5</b></div></div></div>
+</div>
+<p class="tag2 k" data-k="6">Нова програма, програміст, CRM, переробка обліку — не потрібні. Людина з'являється лише в кроці 3.</p>
+</section>
+
+<!-- 2б · хто що робить: людина → скрипт і ШІ -->
+<style>
+.swim .board{flex:1;position:relative}
+.lanes{position:absolute;inset:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:.6em}
+.lane{border-radius:.8em;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:1.1em;font-weight:800;font-size:1.25em}
+.lane small{display:block;font-size:.65em;font-weight:600;opacity:.8}
+.lane.h{background:#F9E4E2;color:var(--bad)}
+.lane.a{background:var(--ytint);color:#7A5C00}
+.lane.s{background:var(--tint);color:var(--blue)}
+.cards{position:absolute;top:0;bottom:0;left:11em;right:0}
+.cd{--l:0;position:absolute;width:calc(100% / 6 - .8em);height:calc((100% - 1.2em) / 3 - 1em);left:calc(var(--c) * 100% / 6);top:calc(var(--l) * ((100% - 1.2em) / 3 + .6em) + .5em);background:#fff;border:2px solid #E7B3AE;border-radius:.7em;padding:.6em .7em;display:flex;flex-direction:column;gap:.3em;transition:top .7s cubic-bezier(.2,.8,.2,1),background .5s,border-color .5s,color .5s;box-shadow:0 .3em .9em rgba(11,37,69,.1)}
+.cd h4{margin:0;font-size:1.05em;line-height:1.15}
+.cd p{margin:0;font-size:.85em;line-height:1.3}
+.cd .nw{display:none}
+.cd.in .nw{display:block}.cd.in .ow{display:none}
+.cd.in.s{--l:2;background:var(--blue);border-color:var(--blue);color:#fff}
+.cd.in.a{--l:1;background:var(--yellow);border-color:#E0B800;color:var(--ink)}
+.cd.r{--l:0;border-color:var(--good);background:#E6F3EC}
+.cd.r h4{color:var(--good)}
+.cd.r.k{transform:none}
+.swim .ft{display:flex;gap:1em}
+.swim .ft p{margin:0;flex:1;border-radius:.6em;padding:.55em 1em;font-size:1.05em;font-weight:700}
+.ft .o{background:#F9E4E2;color:var(--bad)}.ft .n{background:#E6F3EC;color:var(--good)}
+</style>
+<section class="scene swim" data-steps="8">
+<div><p class="eyebrow">ХТО ЩО РОБИТЬ</p><h2>Де була людина — і хто її замінив</h2></div>
+<div class="board">
+<div class="lanes"><div class="lane h">Людина<small>економіст, бухгалтер</small></div><div class="lane a">ШІ<small>пропонує</small></div><div class="lane s">Скрипт<small>за правилами</small></div></div>
+<div class="cards">
+<div class="cd mv s" data-k="2" style="--c:0"><h4>Вивантажити виписки</h4><p class="ow">Вручну з 3 рахунків, копіювати в Excel</p><p class="nw">Файли падають у папку, скрипт їх читає</p></div>
+<div class="cd mv s" data-k="3" style="--c:1"><h4>Рознести по статтях</h4><p class="ow">1 486 операцій за рік — рядок за рядком</p><p class="nw">Правила довідника: 97% операцій</p></div>
+<div class="cd mv a" data-k="4" style="--c:2"><h4>Нерозпізнані</h4><p class="ow">Питати бухгалтера, вгадувати статтю</p><p class="nw">Пропонує статтю і пояснює чому</p></div>
+<div class="cd mv s" data-k="5" style="--c:3"><h4>Звірити з банком</h4><p class="ow">Шукати, чому не сходиться залишок</p><p class="nw">3 рахунки з 3 — автоматично</p></div>
+<div class="cd mv s" data-k="6" style="--c:4"><h4>Зібрати бюджет</h4><p class="ow">17 аркушів, формули #REF!</p><p class="nw">Google-таблиця: план-факт по статтях</p></div>
+<div class="cd mv s" data-k="7" style="--c:5"><h4>Показати власнику</h4><p class="ow">Файл поштою на 15-те число</p><p class="nw">Дашборд оновлюється сам</p></div>
+<div class="cd r k" data-k="4" style="--c:2"><h4>✓ Підтвердити</h4><p>Економіст погоджує 3% — правило дописується в довідник</p></div>
+<div class="cd r k" data-k="7" style="--c:5"><h4>Вирішити</h4><p>Власник і директор читають бюджет і діють</p></div>
+</div>
+</div>
+<div class="ft"><p class="o k" data-k="1">Було: усе робить людина — ~6,5 год на місяць, звіт на 15-те</p><p class="n k" data-k="8">Стало: людина — 15–20 хв на підтвердження і рішення</p></div>
+</section>
+
+<!-- 3 · результат: заставка дашборда -->
+<style>
+.res{background:var(--ink);color:#fff}
+.dash{flex:1;background:var(--bg);color:var(--ink);border-radius:1em;padding:1.4em 1.6em;display:flex;flex-direction:column;gap:1em;box-shadow:0 1.5em 4em rgba(0,0,0,.35)}
+.dh{display:flex;align-items:center;gap:.8em}
+.dh svg{width:2.4em;height:2.4em}
+.dh p{margin:0;font-weight:800;font-size:1.3em}
+.dh span{font-size:.8em;color:var(--muted);font-weight:500;margin-left:auto}
+.dtabs{display:flex;gap:1.4em;font-size:.9em;color:var(--muted);border-bottom:1px solid var(--line)}
+.dtabs b{color:var(--ink);border-bottom:.2em solid var(--yellow);padding-bottom:.3em}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8em}
+.kc{background:#fff;border:1px solid var(--line);border-radius:.7em;padding:.8em 1em}
+.kc p{margin:0}.kc .l{font-size:.85em;color:var(--muted)}.kc .v{font-size:2.3em;font-weight:800;line-height:1.1}.kc .pl{font-size:.82em;color:var(--muted)}
+.gd{color:var(--good)}.bd{color:var(--bad)}
+.ch{flex:1;background:#fff;border:1px solid var(--line);border-radius:.7em;padding:.8em 1em;display:flex;flex-direction:column;gap:.4em}
+.ch p{margin:0;font-size:.9em;color:var(--muted)}
+.bars{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.6em;align-items:end;position:relative}
+.bars{--z:12.5%}
+.bw{height:100%;display:flex;flex-direction:column}
+.plot{flex:1;position:relative}
+.plot::after{content:"";position:absolute;left:-.35em;right:-.35em;bottom:var(--z);height:1px;background:#B8C6D8}
+.bf{position:absolute;left:0;right:0;bottom:var(--z);background:var(--blue);border-radius:.25em .25em 0 0;height:0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.bf.neg{bottom:auto;top:calc(100% - var(--z));background:var(--bad);border-radius:0 0 .25em .25em}
+.pl2{position:absolute;left:-12%;right:-12%;height:.25em;background:var(--yellow);border-radius:.15em;opacity:0;transition:opacity .4s .6s}
+.res.go .pl2{opacity:1}
+.bm{font-size:.7em;color:var(--muted);text-align:center;margin-top:.2em}
+.slogan{font-size:1.4em;font-weight:800;margin:0}
+.slogan span{color:var(--yellow)}
+.cta{font-size:1em;color:#BFD0E6;margin:0}
+</style>
+<section class="scene res" data-steps="3">
+<div class="dash">
+<div class="dh"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="22" fill="#0057B8"/><rect x="18" y="72" width="16" height="30" rx="4" fill="#fff" opacity=".55"/><rect x="41" y="56" width="16" height="46" rx="4" fill="#fff" opacity=".75"/><rect x="64" y="38" width="16" height="64" rx="4" fill="#fff"/><rect x="87" y="16" width="16" height="86" rx="4" fill="#FFD500"/></svg><p>NEU · Бюджет 2026: план і факт</p><span>оновлено через кілька годин після вивантаження</span></div>
+<div class="dtabs"><b>Бюджет доходів і витрат</b><span>Рух грошей</span><span>Під капотом</span></div>
+<div class="kp k" data-k="1">
+<div class="kc"><p class="l">Доходи, млн грн</p><p class="v" data-to="171.3">0</p><p class="pl">план 162,3 · <span class="gd">+5,5%</span></p></div>
+<div class="kc"><p class="l">Витрати, млн грн</p><p class="v" data-to="158.8">0</p><p class="pl">план 150,9 · <span class="bd">+5,2%</span></p></div>
+<div class="kc"><p class="l">EBITDA, млн грн</p><p class="v" data-to="19.4">0</p><p class="pl">план 18,0 · <span class="gd">+1,4</span></p></div>
+<div class="kc"><p class="l">Чистий прибуток, млн грн</p><p class="v" data-to="12.5">0</p><p class="pl">план 11,4 · <span class="gd">+1,1</span></p></div>
+</div>
+<div class="ch k" data-k="2"><p>Чистий прибуток по місяцях, млн грн: синій стовпчик — факт (червоний — збиток), жовта риска — план</p><div class="bars" id="bars"></div></div>
+</div>
+<p class="slogan k" data-k="3">Власник <span>бачить</span> · Директор <span>керує</span> · Команда <span>не робить звіти двічі</span></p>
+<p class="cta k" data-k="3">Почнемо з ваших виписок · glebromanov.github.io/gleb-romanov-cfa · gleb.romanov.cfa@gmail.com · Telegram @glebromanov22</p>
+</section>
+
+<div class="nav" aria-hidden="true"><i id="prog"></i></div>
+<div class="hint"><span id="pos">1 / 1</span><button id="prev" aria-label="Назад">◀</button><button id="next" aria-label="Далі">▶</button></div>
+</div>
+</div>
+
+<script>
+{
+const rows = [
+  ['', 'A', 'B', 'C', 'D', 'E', 'F'],
+  ['1', 'Дата', 'Контрагент', 'Призначення', 'Сума', 'Стаття', 'Коментар'],
+  ['2', '02.02.2026', 'ТОВ «ЕкоВатт Інтеграція»', 'Оплата за модулі АКБ 5 кВт·год, 16 шт…', '652 800,00', 'Н2', ''],
+  ['3', '02.02.2026', 'ТОВ «Стелаж-Профі»', 'Оплата за шафи металеві, 7 шт…', '151 200,00', 'Н3', ''],
+  ['4', '03.02.2026', 'Шевчук Тетяна', 'оплата за замовлення 19790', '21 999,60', '??', 'хто це?', 'y'],
+  ['5', '04.02.2026', 'ТОВ «Альфа-Пей Процесинг»', 'Відшкодування коштів за операціями…', '55 188,36', 'Н4', ''],
+  ['6', '05.02.2026', 'Банк А: зарплатний проєкт', 'Перерахування заробітної плати…', '−788 773,26', 'В5', 'перевірити', 'o'],
+  ['7', '05.02.2026', 'Поліщук Олександр', 'Повернення коштів за замовлення…', '−36 100,38', 'Н4?', 'чи це повернення?', 'r'],
+  ['8', '06.02.2026', 'ТОВ «Альфа-Пей Процесинг»', 'Відшкодування коштів за операціями…', '37 316,39', 'Н4', ''],
+  ['9', '09.02.2026', 'ОСББ «Сонячна 14»', 'Передоплата 50% за систему…', '771 208,25', 'Н1', '', 'g'],
+  ['10', '10.02.2026', 'ФОП Ткачук Роман', 'Оплата згідно рахунку', '−36 000,00', '', 'запитати в бухгалтера', 'y'],
+  ['11', '12.02.2026', 'ТОВ «Електрон-Компонент»', 'Повернення надлишково сплачених…', '18 400,00', 'В2', 'мінус?', 'r'],
+  ['12', '13.02.2026', 'ТОВ «Швидка Доставка»', 'Оплата за доставку гарантійних…', '−24 060,00', 'В10', ''],
+  ['13', '16.02.2026', 'ТОВ «Маркетплейс Вітрина»', 'Виплата продавцю за реалізовані…', '1 240 512,40', 'Н5', ''],
+  ['14', '', '', 'Разом за лютий', '#REF!', '', 'не сходиться з банком', 'e'],
+];
+const g = document.getElementById('xlgrid');
+g.innerHTML = rows.map((r, i) => r.slice(0, 7).map((c, j) => {
+  const cls = [i === 0 || j === 0 ? 'h' : '', j === 4 && i > 1 ? 'n' : '', r[7] === 'e' && j === 4 ? 'e' : '', i > 1 && r[7] && r[7] !== 'e' && (j === 5 || j === 6) ? r[7] : '', i === 1 ? 'h' : ''].join(' ');
+  const t = String(c).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `<div class="${cls}">${t}</div>`;
+}).join('')).join('');
+
+const np = [[2.7,2.6],[1.9,2.7],[1.2,0.9],[0.5,0.3],[-0.1,-0.2],[-0.2,-0.3],[-0.3,-0.4],[-0.2,-0.2],[0.5,0.2],[1.1,1.1],[1.9,1.9],[2.5,3.9]];
+const ms = ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+const top = 4.2, bot = 0.6, R = top + bot;
+const bars = document.getElementById('bars');
+bars.innerHTML = np.map(([p, f], i) => `<div class="bw"><div class="plot"><div class="bf${f < 0 ? ' neg' : ''}" data-h="${Math.max(Math.abs(f), 0.05) / R * 100}"></div><div class="pl2" style="bottom:calc(${(bot + p) / R * 100}% - .12em)"></div></div><div class="bm">${ms[i]}</div></div>`).join('');
+
+const scenes = [...document.querySelectorAll('.scene')];
+const seq = [];
+scenes.forEach((s, si) => { const n = +s.dataset.steps; for (let k = 0; k <= n; k++) seq.push([si, k]); });
+let pos = 0;
+const prog = document.getElementById('prog'), posEl = document.getElementById('pos');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function countUp(el) {
+  const to = +el.dataset.to; const t0 = performance.now(); const dur = reduce ? 0 : 900;
+  const fmt = (v) => v.toFixed(1).replace('.', ',');
+  const step = (t) => { const x = dur ? Math.min(1, (t - t0) / dur) : 1; el.textContent = fmt(to * (1 - (1 - x) ** 3)); if (x < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function animPct(el, on) {
+  if (!on) { el.textContent = '0%'; return; }
+  const t0 = performance.now(), dur = reduce ? 0 : 900;
+  const step = (t) => { const x = dur ? Math.min(1, (t - t0) / dur) : 1; el.textContent = Math.round(97 * x) + '%'; if (x < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function render(prev) {
+  const [si, k] = seq[pos];
+  scenes.forEach((s, i) => s.classList.toggle('on', i === si));
+  scenes[si].querySelectorAll('.k, .mv').forEach((e) => e.classList.toggle('in', +e.dataset.k <= k));
+  const res = scenes[si].classList.contains('res');
+  if (res) {
+    const kpi = scenes[si].querySelector('.kp');
+    const wasK = prev ? (prev[0] === si ? prev[1] : -1) : -1;
+    if (k >= 1 && wasK < 1) kpi.querySelectorAll('.v').forEach(countUp);
+    if (k < 1) kpi.querySelectorAll('.v').forEach((v) => { v.textContent = '0'; });
+    scenes[si].classList.toggle('go', k >= 2);
+    scenes[si].querySelectorAll('.bf').forEach((b) => { b.style.height = k >= 2 ? b.dataset.h + '%' : '0'; });
+  }
+  if (scenes[si].classList.contains('proc')) {
+    const wasK = prev && prev[0] === si ? prev[1] : -1;
+    const p = document.getElementById('pct');
+    if (k >= 2 && wasK < 2) animPct(p, true); else if (k < 2) animPct(p, false);
+  }
+  prog.style.width = (pos / (seq.length - 1) * 100) + '%';
+  posEl.textContent = (pos + 1) + ' / ' + seq.length;
+  try { history.replaceState(null, '', '#step-' + (pos + 1)); } catch (e) {}
+}
+function go(d) { const prev = seq[pos]; pos = Math.max(0, Math.min(seq.length - 1, pos + d)); render(prev); }
+document.getElementById('deck').addEventListener('click', (e) => { if (e.target.closest('button')) return; go(e.clientX < innerWidth * 0.2 ? -1 : 1); });
+document.getElementById('next').addEventListener('click', () => go(1));
+document.getElementById('prev').addEventListener('click', () => go(-1));
+addEventListener('keydown', (e) => {
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
+  if (e.key === 'Home') { pos = 0; render(); }
+});
+const m = /^#step-(\d+)$/.exec(location.hash);
+if (m) pos = Math.max(0, Math.min(seq.length - 1, +m[1] - 1));
+render();
+}
+</script>
+</body>
+</html>
