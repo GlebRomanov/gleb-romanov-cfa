@@ -41,10 +41,10 @@
   <section class="section section--light">
     <div class="container">
       <!--
-        Компактні картки всіх кейсів будує card.js з файлів cards/<id>.js.
-        Новий кейс: додати рядок <script src="cards/<id>.js"> нижче (порядок рядків = порядок карток).
+        Шари і картки будує card.js з файлу cards.js (усі дані — там).
+        Новий кейс: у cards.js замінити заглушку повними полями і stan: 'gotovo'; сторінку кейсу — копія папки c1/.
       -->
-      <ul class="tiles" data-card-tiles></ul>
+      <div data-portfolio></div>
     </div>
   </section>
 </main>
@@ -55,7 +55,7 @@
     <span class="footer__year">2026</span>
   </div>
 </footer>
-<script src="cards/c1.js"></script>
+<script src="cards.js"></script>
 <script src="card.js"></script>
 </body>
 </html>

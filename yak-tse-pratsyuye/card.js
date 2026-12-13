@@ -1,9 +1,9 @@
 /*
   Компонент картки кейсу «Як це працює». Один для всіх карток.
-  Дані — у yak-tse-pratsyuye/cards/<id>.js (window.CARDS). Верстка — тут.
+  Дані — у yak-tse-pratsyuye/cards.js (window.PORTFOLIO: шари і картки). Верстка — тут.
 
   <div data-card="c1"></div>   → повна картка (сторінка кейсу)
-  <ul data-card-tiles></ul>    → компактні картки всіх кейсів (сторінка «Як це працює»)
+  <div data-portfolio></div>   → навігація по шарах + шари з компактними картками (сторінка «Як це працює»)
 
   Порядок полів на екрані (kartka-shablon.md):
   мітка → заголовок → Було / Зроблено / Стало → 3 чипи → Де тут ШІ → 3 картинки → відео → 3 кнопки → «Як це влаштовано» → примітка.
@@ -133,31 +133,73 @@
     return art;
   }
 
+  const P = window.PORTFOLIO || { shary: [], kartky: [] };
+  const sharOf = (c) => P.shary.find((x) => x.id === c.shar) || {};
+  const mitkaOf = (c) => c.mitka || sharOf(c).nazva || '';
+
+  // Компактна картка: готова — посилання на сторінку кейсу; заглушка — мітка · заголовок · питання · «Скоро»
   function tile(c) {
-    const li = el('li', 'tile');
-    const a = link('yak-tse-pratsyuye/' + c.id + '/', 'tile__link');
-    const last = c.kartynky && c.kartynky[c.kartynky.length - 1];
-    if (last) {
-      const img = el('img', 'tile__img');
-      img.src = url(last[0]); img.width = 1600; img.height = 900; img.alt = ''; img.loading = 'lazy';
-      a.append(img);
+    const ready = c.stan === 'gotovo';
+    const li = el('li', 'tile' + (ready ? '' : ' tile--soon') + (c.nastupna ? ' tile--next' : ''));
+    li.id = c.id;
+    const box = ready ? link('yak-tse-pratsyuye/' + c.id + '/', 'tile__link') : el('div', 'tile__link');
+    if (ready) {
+      const last = c.kartynky && c.kartynky[c.kartynky.length - 1];
+      if (last) {
+        const img = el('img', 'tile__img');
+        img.src = url(last[0]); img.width = 1600; img.height = 900; img.alt = ''; img.loading = 'lazy';
+        box.append(img);
+      }
     }
-    a.append(el('span', 'tile__layer', c.mitka), el('span', 'tile__title', c.zaholovok));
-    if (c.zrobleno) a.append(el('span', 'tile__about', c.zrobleno));
-    a.append(el('span', 'tile__more', 'Як це працює →'));
-    li.append(a);
+    if (c.nastupna && !ready) box.append(el('span', 'tile__badge', 'Наступна'));
+    box.append(el('span', 'tile__layer', mitkaOf(c)), el('span', 'tile__title', c.zaholovok));
+    if (ready) {
+      if (c.zrobleno) box.append(el('span', 'tile__about', c.zrobleno));
+      box.append(el('span', 'tile__more', 'Як це працює →'));
+    } else {
+      if (sharOf(c).pytannia) box.append(el('span', 'tile__about', '«' + sharOf(c).pytannia + '»'));
+      box.append(el('span', 'tile__soon', 'Скоро'));
+    }
+    li.append(box);
     return li;
   }
 
+  function portfolio(slot) {
+    const frag = document.createDocumentFragment();
+    const nav = el('nav', 'layers-nav');
+    nav.setAttribute('aria-label', 'Шари');
+    const ul = el('ul');
+    P.shary.forEach((sh, i) => {
+      const li = el('li');
+      const a = el('a', 'layers-nav__link');
+      a.href = '#' + sh.id;
+      a.append(el('span', 'layers-nav__num', String(i + 1).padStart(2, '0')), el('span', '', sh.nazva));
+      li.append(a); ul.append(li);
+    });
+    nav.append(ul); frag.append(nav);
+
+    P.shary.forEach((sh, i) => {
+      const sec = el('section', 'layer');
+      sec.id = sh.id;
+      const head = el('div', 'layer__head');
+      const lab = el('p', 'label');
+      lab.append(el('span', 'label__num', String(i + 1).padStart(2, '0')), document.createTextNode(' — ' + sh.nazva));
+      head.append(lab, el('h2', 'layer__question', '«' + sh.pytannia + '»'));
+      sec.append(head);
+      const list = el('ul', 'tiles');
+      P.kartky.filter((c) => c.shar === sh.id).forEach((c) => list.append(tile(c)));
+      sec.append(list);
+      frag.append(sec);
+    });
+    slot.replaceWith(frag);
+  }
+
   function render() {
-    const cards = window.CARDS || [];
     document.querySelectorAll('[data-card]').forEach((slot) => {
-      const c = cards.find((x) => x.id === slot.dataset.card);
-      if (c) slot.replaceWith(fullCard(c));
+      const c = P.kartky.find((x) => x.id === slot.dataset.card && x.stan === 'gotovo');
+      if (c) slot.replaceWith(fullCard(Object.assign({}, c, { mitka: mitkaOf(c) })));
     });
-    document.querySelectorAll('[data-card-tiles]').forEach((list) => {
-      cards.forEach((c) => list.append(tile(c)));
-    });
+    document.querySelectorAll('[data-portfolio]').forEach(portfolio);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
 })();

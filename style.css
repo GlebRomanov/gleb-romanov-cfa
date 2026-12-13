@@ -376,6 +376,32 @@ body.page main { flex: 1; }
 .pcard__actions .btn { justify-content: center; }
 .pcard__actions .btn--main { grid-column: 1 / -1; }
 
+/* Шари і заглушки на «Як це працює» */
+.layers-nav { margin-bottom: 8px; }
+.layers-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.layers-nav__link {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line);
+  text-decoration: none; color: var(--ink); font-size: 15px; font-weight: 500; background: #fff;
+  transition: border-color 200ms ease;
+}
+.layers-nav__link:hover, .layers-nav__link:focus-visible { border-color: var(--accent); }
+.layers-nav__num { color: var(--accent-text); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+.layer { padding-top: 56px; scroll-margin-top: 16px; }
+.layer__head { margin-bottom: 24px; }
+.layer__head .label { margin-bottom: 12px; }
+.layer__question { font-size: clamp(24px, 2.6vw, 32px); font-style: italic; font-weight: 500; }
+.tiles { align-items: start; }
+.tile { scroll-margin-top: 16px; }
+.tile--soon .tile__link { padding-top: 22px; background: var(--paper); border-style: dashed; }
+.tile--soon .tile__link:hover { border-color: var(--line); box-shadow: none; }
+.tile--next .tile__link, .tile--next .tile__link:hover { border: 1px solid var(--accent); background: #fff; }
+.tile__badge {
+  justify-self: start; margin: 0 22px; padding: 2px 8px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); border: 1px solid var(--accent);
+}
+.tile--soon .tile__title { font-size: 19px; }
+.tile__soon { padding: 0 22px; margin-top: 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
 /* ───────── Планшет і десктоп: сітка 12 колонок ───────── */
 @media (min-width: 760px) {
   .section { padding: 104px 0; }
